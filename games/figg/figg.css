@@ -1,0 +1,254 @@
+/* ============================================
+   FIGG DE NACHBER STYLES
+   ============================================ */
+
+/* Round sequence strip (6 5 4 3 2 1 2 3 4 5 6) */
+.figg-sequence {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.figg-seq-item {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #2d2d2d;
+    color: #888;
+    font-weight: bold;
+    border: 2px solid #444;
+}
+
+.figg-seq-item.done {
+    background: #3d7d59;
+    border-color: #3d7d59;
+    color: #e8e8e8;
+}
+
+.figg-seq-item.current {
+    border-color: #a8d5ba;
+    color: #a8d5ba;
+    transform: scale(1.15);
+}
+
+/* Player rows with value buttons */
+.figg-player-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #3a3a3a;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.figg-player-label {
+    font-weight: bold;
+    color: #a8d5ba;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.figg-hint {
+    font-weight: normal;
+    font-size: 0.8em;
+    color: #aaa;
+}
+
+.figg-hint strong {
+    color: #e8e8e8;
+}
+
+.figg-value-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.figg-value-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    border: 2px solid #4a9d6f;
+    background: #2d2d2d;
+    color: #e8e8e8;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.figg-value-btn:hover:not(:disabled) {
+    background: #3d7d59;
+}
+
+.figg-value-btn.active {
+    background: #4a9d6f;
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(74, 157, 111, 0.6);
+}
+
+.figg-value-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    border-color: #666;
+}
+
+.figg-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.figg-actions .submit-btn {
+    flex: 1;
+}
+
+.figg-winner {
+    text-align: center;
+    font-size: 1.6em;
+    font-weight: bold;
+    color: #a8d5ba;
+    margin: 20px 0;
+}
+
+.figg-wins {
+    margin-top: 8px;
+    font-size: 0.9em;
+    color: #c8e6c9;
+}
+
+/* History table */
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #3a3a3a;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.history-table thead {
+    background: #4a9d6f;
+    color: #ffffff;
+}
+
+.history-table th {
+    padding: 10px 8px;
+    text-align: center;
+    font-weight: bold;
+    border-bottom: 2px solid #555;
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 8px;
+    text-align: center;
+    border-bottom: 1px solid #555;
+    color: #e8e8e8;
+}
+
+.history-table th.player-col,
+.history-table td.player-col {
+    text-align: left;
+    padding-left: 15px;
+    position: sticky;
+    left: 0;
+    z-index: 5;
+}
+
+.history-table th.player-col {
+    background: #4a9d6f;
+}
+
+.history-table td.player-col {
+    font-weight: bold;
+    background: #2d2d2d;
+    color: #a8d5ba;
+    min-width: 90px;
+}
+
+.history-table th.figg-current-col {
+    background: #3d7d59;
+}
+
+.history-table td.figg-current-col {
+    background: #33443a;
+}
+
+.figg-cell-detail {
+    font-size: 0.75em;
+    color: #aaa;
+}
+
+.figg-pos {
+    color: #7fd99a;
+    font-weight: bold;
+}
+
+.figg-neg {
+    color: #e57373;
+    font-weight: bold;
+}
+
+.figg-legend {
+    font-size: 0.8em;
+    color: #888;
+    text-align: right;
+    margin: 6px 0 10px;
+}
+
+.figg-undo {
+    display: block;
+    margin: 0 auto;
+}
+
+.figg-matches-title {
+    margin-top: 25px;
+    color: #a8d5ba;
+}
+
+.figg-match-row {
+    background: #3a3a3a;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-top: 8px;
+    color: #e8e8e8;
+}
+
+.figg-match-winner {
+    color: #a8d5ba;
+    font-weight: bold;
+}
+
+.empty-message {
+    text-align: center;
+    color: #666;
+    padding: 20px;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .history-table-wrapper {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .history-table th,
+    .history-table td {
+        padding: 6px 5px;
+        font-size: 0.85em;
+    }
+
+    .figg-value-btn {
+        width: 40px;
+        height: 40px;
+    }
+}
