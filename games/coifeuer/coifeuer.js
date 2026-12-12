@@ -157,11 +157,11 @@ function renderLoggingSection() {
     html += `<div class="logging-scores">
         <div class="logging-score-row">
             <label>${gameState.team1.name}:</label>
-            <input type="number" id="team1-logging-score" class="logging-input" placeholder="0" min="0" max="257" value="${gameState.loggingInputTeam1}" oninput="updateLoggingInput('team1'); updateTeam2ScoreFromTeam1()">
+            <input type="number" inputmode="numeric" pattern="[0-9]*" id="team1-logging-score" class="logging-input" placeholder="0" min="0" max="257" value="${gameState.loggingInputTeam1}" oninput="updateLoggingInput('team1'); updateTeam2ScoreFromTeam1()">
         </div>
         <div class="logging-score-row">
             <label>${gameState.team2.name}:</label>
-            <input type="number" id="team2-logging-score" class="logging-input" placeholder="0" min="0" max="257" value="${gameState.loggingInputTeam2}" oninput="updateLoggingInput('team2'); updateTeam1ScoreFromTeam2()">
+            <input type="number" inputmode="numeric" pattern="[0-9]*" id="team2-logging-score" class="logging-input" placeholder="0" min="0" max="257" value="${gameState.loggingInputTeam2}" oninput="updateLoggingInput('team2'); updateTeam1ScoreFromTeam2()">
         </div>
         <button onclick="submitLogging()" class="submit-logging-btn">Rundi Hinzuefüege</button>
     </div>`;
@@ -218,7 +218,12 @@ function submitLogging() {
     renderLoggingSection();
     renderGamesTable();
     saveState();
+    seating.advance();
 }
+
+// Sitzornig & Geber (own name list, Coiffeur has no player names)
+const seating = Seating.create({ key: 'coifeuer', mount: 'seatingBar' });
+document.addEventListener('DOMContentLoaded', () => seating.render());
 
 function updateTeam2ScoreFromTeam1() {
     const team1Score = parseInt(document.getElementById('team1-logging-score').value) || 0;
