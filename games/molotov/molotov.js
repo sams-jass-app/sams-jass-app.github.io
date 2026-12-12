@@ -170,6 +170,7 @@ function submitRound() {
         window.tischweisSelectedPlayer = null;
 
         saveGame();
+        seating.advance();
         updateUI();
     }
 }
@@ -205,7 +206,20 @@ function updateUI() {
     updateScoresDisplay();
     updateRoundEntry();
     updateRoundsHistory();
+    seating.render();
 }
+
+// Seating order = order of game.players (entry & history follow it)
+const seating = Seating.create({
+    key: 'molotov',
+    mount: 'seatingBar',
+    getNames: () => game.players,
+    setOrder: names => {
+        game.players = names;
+        saveGame();
+        updateUI();
+    }
+});
 
 // Recalculate cumulative scores from all rounds and bonuses
 function recalculateScores() {
@@ -281,7 +295,8 @@ function updateScoresDisplay() {
     });
 
     // Sort players by rank
-    const sortedPlayers = game.players.sort((a, b) => rankings[a] - rankings[b]);
+    // (copy first: sorting game.players in place would reorder the entry table)
+    const sortedPlayers = [...game.players].sort((a, b) => rankings[a] - rankings[b]);
 
     scoresGrid.innerHTML = sortedPlayers.map(player => {
         const cumulativeScore = game.scores[player];
@@ -354,15 +369,18 @@ function updateRoundEntry() {
     scoreInputs.innerHTML = game.players.map(player => `
         <td data-player="${player}">
             <input 
-                type="number" 
-                id="score-${player}" 
+                type="number"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                id="score-${player}"
                 placeholder="0"
-                min="-500"
+                min="0"
                 max="500"
                 oninput="updateRemainingPoints()"
             />
         </td>
     `).join('');
+    updateRemainingPoints();
 
     // Update player buttons for bonuses
     const playerButtons = game.players.map(p => `<button class="player-btn" onclick="selectBonusPlayer('handweis', '${p}');" data-player="${p}">${p}</button>`).join('');
@@ -475,7 +493,7 @@ function updateRoundsHistory() {
                 let cellContent = '';
                 if (editScoreMode.has(roundNum)) {
                     // Edit mode: show input field
-                    cellContent = `<input type="number" class="edit-input" data-round="${roundNum}" data-player="${player}" data-type="score" value="${score}" />`;
+                    cellContent = `<input type="number" inputmode="numeric" pattern="[0-9]*" class="edit-input" data-round="${roundNum}" data-player="${player}" data-type="score" value="${score}" />`;
                 } else {
                     // Display mode
                     cellContent = roundedScore.toString();
@@ -584,6 +602,18 @@ function togglePlayersSection() {
 
     section.classList.toggle('hidden');
 }
+// Fill the one empty score field with the points that are left over
+function giveRestTo(playerIndex) {
+    const player = game.players[playerIndex];
+    let total = 0;
+    for (const p of game.players) {
+        if (p === player) continue;
+        total += parseInt(document.getElementById(`score-${p}`).value) || 0;
+    }
+    document.getElementById(`score-${player}`).value = Math.max(0, 157 - total);
+    updateRemainingPoints();
+}
+
 // Update remaining points display
 function updateRemainingPoints() {
     let totalPoints = 0;
@@ -603,6 +633,16 @@ function updateRemainingPoints() {
     const remaining = 157 - totalPoints;
     const remainingElement = document.getElementById('pointsRemaining');
     remainingElement.textContent = remaining;
+
+    // When everyone but one player is filled in, offer to give them the rest
+    const restContainer = document.getElementById('restButton');
+    const emptyPlayers = game.players.filter(p => document.getElementById(`score-${p}`).value.trim() === '');
+    if (game.players.length > 1 && emptyPlayers.length === 1 && remaining >= 0) {
+        const idx = game.players.indexOf(emptyPlayers[0]);
+        restContainer.innerHTML = `<button class="rest-btn" onclick="giveRestTo(${idx})">${emptyPlayers[0]} kriegt de Rest (${remaining})</button>`;
+    } else {
+        restContainer.innerHTML = '';
+    }
 
     // Change color based on remaining points
     remainingElement.classList.remove('remaining-green', 'remaining-red', 'remaining-blue');

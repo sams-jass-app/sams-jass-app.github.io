@@ -1,0 +1,761 @@
+/* ============================================
+   THEME – crisp, modern refresh
+   Loaded last on every page, so it refines the
+   existing styles without changing the layout.
+   ============================================ */
+
+:root {
+    --bg: #0f1311;
+    --surface: #181d1a;
+    --surface-2: #212823;
+    --surface-3: #2a322d;
+    --line: rgba(255, 255, 255, 0.07);
+    --line-strong: rgba(255, 255, 255, 0.13);
+    --accent: #4fb07c;
+    --accent-hover: #5fc08c;
+    --accent-press: #43996b;
+    --accent-soft: rgba(79, 176, 124, 0.14);
+    --accent-text: #a8dcbc;
+    --text: #edf1ee;
+    --muted: #93a098;
+    --danger: #e05252;
+    --danger-soft: rgba(224, 82, 82, 0.14);
+    --warn: #f0a43a;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "tnum" 1; /* aligned numbers in tables */
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    padding: 0 0 40px;
+}
+
+/* ---------- Header ---------- */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(15, 19, 17, 0.82);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 20px;
+    padding-top: max(16px, env(safe-area-inset-top));
+}
+
+header h1 {
+    font-size: 1.35em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+header .back-button {
+    font-size: 0.95em;
+    font-weight: 600;
+    color: var(--accent-text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+}
+
+header .back-button:hover {
+    background: var(--surface-3);
+    color: var(--text);
+    transform: translateY(-50%);
+}
+
+/* ---------- Sections become cards ---------- */
+
+.seating-section,
+.scores-section,
+.entry-section,
+.history-section,
+.setup-section,
+.settings-section,
+.logging-section,
+.games-table-section,
+.target-score-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: none;
+    margin: 14px 14px 0;
+    padding: 20px;
+}
+
+.schieber-container,
+.coifeuer-container {
+    padding: 0;
+    background: transparent;
+}
+
+.teams-section {
+    margin: 14px 14px 0;
+    gap: 14px;
+    padding: 0;
+}
+
+.team-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: none;
+}
+
+.target-score-card {
+    border-left: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+}
+
+.scores-section h2,
+.entry-section h2,
+.history-section h2,
+.setup-section h2,
+.settings-section h2,
+.games-table-section h2,
+.setup-header {
+    font-size: 1.05em;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    color: var(--text);
+    margin-bottom: 14px;
+}
+
+.setup-header,
+.settings-section h2 {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.setup-header:hover,
+.settings-section h2:hover {
+    color: var(--accent-text);
+}
+
+.players-setup-content,
+#settingsContent {
+    margin-top: 16px;
+}
+
+/* ---------- Buttons ---------- */
+
+button {
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+button:hover {
+    transform: none;
+}
+
+.submit-btn,
+.submit-logging-btn,
+.players-input button,
+.save-btn,
+.edit-btn,
+.correct-btn {
+    background: var(--accent);
+    color: #0b1a12;
+    box-shadow: none;
+}
+
+.submit-btn:hover,
+.submit-logging-btn:hover,
+.players-input button:hover,
+.save-btn:hover,
+.edit-btn:hover,
+.correct-btn:hover {
+    background: var(--accent-hover);
+    box-shadow: none;
+    transform: none;
+}
+
+.submit-btn {
+    padding: 14px;
+    font-size: 1.02em;
+    border-radius: 12px;
+}
+
+.reset-btn,
+.cancel-btn,
+.player-tag button {
+    background: var(--danger-soft);
+    color: #ff9a9a;
+    border: 1px solid rgba(224, 82, 82, 0.3);
+    box-shadow: none;
+}
+
+.reset-btn:hover,
+.cancel-btn:hover,
+.player-tag button:hover {
+    background: var(--danger);
+    color: #fff;
+    box-shadow: none;
+    transform: none;
+}
+
+.bonus-btn,
+.player-btn,
+.double-btn,
+.card-type-btn,
+.game-select-btn,
+.logging-team-btn,
+.team-wiis-btn,
+.reorder-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    box-shadow: none;
+}
+
+.player-btn.active,
+.card-type-btn.active,
+.game-select-btn.active,
+.logging-team-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b1a12;
+}
+
+/* ---------- Inputs ---------- */
+
+input[type="text"],
+input[type="number"] {
+    font-family: inherit;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* iOS zooms in on inputs smaller than 16px */
+@media (max-width: 768px) {
+    input[type="text"],
+    input[type="number"] {
+        font-size: 16px;
+    }
+}
+
+/* ---------- Entry ---------- */
+
+.round-entry {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.round-entry label {
+    color: var(--muted);
+    font-size: 0.95em;
+    font-weight: 600;
+}
+
+.points-remaining {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.remaining-value {
+    font-variant-numeric: tabular-nums;
+}
+
+.entry-table {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 12px;
+}
+
+.entry-table thead {
+    background: var(--surface-3);
+    color: var(--accent-text);
+}
+
+.entry-table td {
+    border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 768px) {
+    .entry-table tbody {
+        gap: 8px;
+    }
+
+    .entry-table tr {
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: none;
+        padding: 6px 8px;
+    }
+
+    .entry-table td {
+        padding: 6px;
+    }
+}
+
+.rest-btn {
+    width: 100%;
+    margin: -8px 0 16px;
+    padding: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px dashed var(--accent);
+}
+
+.rest-btn:hover {
+    background: rgba(79, 176, 124, 0.24);
+}
+
+/* ---------- Score cards ---------- */
+
+.scores-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.score-card {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: none;
+    padding: 16px 14px 14px;
+}
+
+.score-card:hover {
+    transform: none;
+    border-color: var(--line-strong);
+    box-shadow: none;
+}
+
+.score-card:first-child {
+    border-color: rgba(79, 176, 124, 0.5);
+    background: linear-gradient(180deg, rgba(79, 176, 124, 0.12), var(--surface-2) 70%);
+}
+
+.rank-badge {
+    width: 26px;
+    height: 26px;
+    font-size: 0.85em;
+    top: 10px;
+    left: 10px;
+    background: var(--surface-3);
+    color: var(--accent-text);
+    box-shadow: none;
+}
+
+.score-card:first-child .rank-badge {
+    background: var(--accent);
+    color: #0b1a12;
+}
+
+.score-card .player-name {
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+}
+
+.score-card .score-value {
+    font-size: 2.2em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.score-card .last-round-score {
+    color: var(--muted);
+    opacity: 1;
+    font-size: 0.82em;
+}
+
+.bonus-stats {
+    border-top: 1px solid var(--line);
+}
+
+/* ---------- Tables ---------- */
+
+.history-table-wrapper,
+.table-scroll-wrapper {
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    box-shadow: none;
+}
+
+.history-table,
+.games-table {
+    background: var(--surface);
+    box-shadow: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.history-table thead,
+.history-table th,
+.history-table th.player-col,
+.games-table thead,
+.games-table th {
+    background: var(--surface-3);
+    color: var(--accent-text);
+    border-bottom: 1px solid var(--line-strong);
+    font-weight: 600;
+    font-size: 0.85em;
+}
+
+.history-table th:first-child,
+.games-table th:first-child {
+    background: var(--surface-3);
+    color: var(--accent-text);
+}
+
+.history-table td,
+.games-table td {
+    border-bottom: 1px solid var(--line);
+}
+
+.history-table td.player-col {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+}
+
+.history-table tbody tr:hover {
+    background: var(--surface-2);
+}
+
+.edit-footer-row {
+    background: var(--surface);
+    border-top: 1px solid var(--line-strong);
+}
+
+/* ---------- Players list ---------- */
+
+.player-tag {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 6px 6px 14px;
+}
+
+.player-tag button {
+    border-radius: 999px;
+    padding: 5px 10px;
+}
+
+.empty-message {
+    color: var(--muted);
+}
+
+/* ---------- Seating bar (Sitzornig & Geber) ---------- */
+
+.seating-section {
+    padding: 12px 14px;
+}
+
+.seat-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.seat-current {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.seat-label {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.seat-dealer {
+    font-size: 1.15em;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.seat-next {
+    font-size: 0.85em;
+    color: var(--muted);
+}
+
+.seat-empty {
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+.seat-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.seat-icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15em;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+}
+
+.seat-icon-btn:hover:not(:disabled) {
+    background: var(--surface-3);
+}
+
+.seat-icon-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.seat-edit-btn {
+    padding: 8px 12px;
+    font-size: 0.88em;
+    white-space: nowrap;
+    background: var(--surface-2);
+    color: var(--accent-text);
+    border: 1px solid var(--line-strong);
+}
+
+.seat-edit-btn.active {
+    background: var(--accent);
+    color: #0b1a12;
+    border-color: var(--accent);
+}
+
+.seat-editor {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.seat-help {
+    font-size: 0.85em;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.seat-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 6px 6px 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.seat-row.is-dealer {
+    border-color: rgba(79, 176, 124, 0.5);
+}
+
+.seat-pos {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--surface-3);
+    color: var(--muted);
+    font-size: 0.75em;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.seat-name {
+    flex: 1;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.seat-chip {
+    padding: 6px 10px;
+    font-size: 0.8em;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--line-strong);
+}
+
+.seat-chip.active {
+    background: var(--accent);
+    color: #0b1a12;
+    border-color: var(--accent);
+}
+
+.seat-remove {
+    color: #ff9a9a;
+}
+
+.seat-add {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.seat-add input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+}
+
+.seat-add button {
+    padding: 10px 14px;
+    background: var(--accent);
+    color: #0b1a12;
+}
+
+/* ---------- Home page ---------- */
+
+.home-container {
+    gap: 28px;
+    padding: 40px 20px;
+}
+
+.home-title {
+    font-size: 2.2em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 0;
+}
+
+.home-title span {
+    color: var(--accent);
+}
+
+.buttons-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 720px;
+}
+
+.game-button {
+    min-width: 0;
+    padding: 26px 22px;
+    font-size: 1.3em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-align: left;
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.game-button::after {
+    content: "›";
+    font-size: 1.4em;
+    color: var(--accent);
+    font-weight: 400;
+}
+
+.game-button:hover {
+    background: var(--surface-2);
+    border-color: rgba(79, 176, 124, 0.5);
+    box-shadow: none;
+    transform: none;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.15em;
+    }
+
+    .seating-section,
+    .scores-section,
+    .entry-section,
+    .history-section,
+    .setup-section,
+    .settings-section,
+    .logging-section,
+    .games-table-section,
+    .target-score-card,
+    .teams-section {
+        margin: 10px 10px 0;
+    }
+
+    .seating-section,
+    .scores-section,
+    .entry-section,
+    .history-section,
+    .setup-section,
+    .settings-section,
+    .logging-section,
+    .games-table-section {
+        padding: 16px;
+    }
+
+    .score-card .score-value {
+        font-size: 1.9em;
+    }
+}

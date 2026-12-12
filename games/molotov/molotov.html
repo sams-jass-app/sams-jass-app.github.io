@@ -3,11 +3,13 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f1311">
     <title>Jass Molotov Score Tracker</title>
     <link rel="stylesheet" href="../../common/css/common.css">
     <link rel="stylesheet" href="../../common/css/style.css">
     <link rel="stylesheet" href="molotov.css">
+    <link rel="stylesheet" href="../../common/css/theme.css">
 </head>
 
 <body>
@@ -16,6 +18,9 @@
             <a href="../../index.html" class="back-button" title="Back to Home">← zrugg</a>
             <h1>🂱 Molotov 🂱</h1>
         </header>
+
+        <!-- Sitzornig & Geber -->
+        <div id="seatingBar" class="seating-section"></div>
 
         <!-- Score Visualization -->
         <div class="scores-section">
@@ -75,6 +80,7 @@
                     <span>Verbleibendi Pünkt:</span>
                     <span id="pointsRemaining" class="remaining-value">157</span>
                 </div>
+                <div id="restButton"></div>
                 <table class="entry-table">
                     <thead>
                         <tr id="playerHeaders"></tr>
@@ -111,6 +117,7 @@
         </div>
     </div>
 
+    <script src="../../common/js/seating.js"></script>
     <script src="molotov.js"></script>
 </body>
 

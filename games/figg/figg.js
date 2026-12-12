@@ -205,6 +205,7 @@ function submitMade() {
     }
 
     saveGame();
+    seating.advance();
     updateUI();
 }
 
@@ -255,6 +256,7 @@ function undoLast() {
     game.pendingBets = { ...last.bets };
     selection = { ...last.made };
     saveGame();
+    seating.back();
     updateUI();
 }
 
@@ -275,7 +277,20 @@ function updateUI() {
     updateRoundEntry();
     updateRoundsHistory();
     updateMatchesHistory();
+    seating.render();
 }
+
+// Seating order = order of game.players
+const seating = Seating.create({
+    key: 'figg',
+    mount: 'seatingBar',
+    getNames: () => game.players.map(p => p.name),
+    setOrder: names => {
+        game.players = names.map(n => game.players.find(p => p.name === n));
+        saveGame();
+        updateUI();
+    }
+});
 
 function updatePlayersList() {
     const list = document.getElementById('playersList');

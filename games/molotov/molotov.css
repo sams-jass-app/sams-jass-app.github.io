@@ -24,7 +24,7 @@
     .entry-table tr {
         display: grid;
         grid-template-columns: 1fr;
-        background: #3a3a3a;
+        background: var(--surface-2);
         border-radius: 8px;
         padding: 15px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
@@ -42,7 +42,7 @@
     .entry-table td::before {
         content: attr(data-player);
         font-weight: bold;
-        color: #a8d5ba;
+        color: var(--accent-text);
         margin-right: 10px;
     }
 
@@ -59,14 +59,14 @@
 .history-table {
     width: 100%;
     border-collapse: collapse;
-    background: #3a3a3a;
+    background: var(--surface-2);
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     min-width: 100%;
 }
 
 .history-table thead {
-    background: #4a9d6f;
+    background: var(--accent);
     color: #ffffff;
     position: sticky;
     top: 0;
@@ -77,7 +77,7 @@
     padding: 12px;
     text-align: center;
     font-weight: bold;
-    border-bottom: 2px solid #555;
+    border-bottom: 2px solid var(--line-strong);
     white-space: nowrap;
 }
 
@@ -96,16 +96,16 @@
 .history-table td {
     padding: 12px;
     text-align: center;
-    border-bottom: 1px solid #555;
-    color: #e8e8e8;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--text);
 }
 
 .history-table td.player-col {
     font-weight: bold;
-    background: #2d2d2d;
+    background: var(--surface);
     text-align: left;
     padding-left: 15px;
-    color: #a8d5ba;
+    color: var(--accent-text);
     position: sticky;
     left: 0;
     z-index: 5;
@@ -125,47 +125,47 @@
 .edit-bonus-input {
     width: 60px;
     padding: 6px;
-    border: 2px solid #4a9d6f;
+    border: 2px solid var(--accent);
     border-radius: 4px;
     font-size: 0.9em;
     text-align: center;
     font-weight: bold;
-    background: #2d2d2d;
-    color: #e8e8e8;
+    background: var(--surface);
+    color: var(--text);
 }
 
 .edit-bonus-input:focus {
     outline: none;
-    border-color: #3d7d59;
+    border-color: var(--accent-press);
     box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
 }
 
 .bonus-label {
     font-weight: bold;
-    color: #a8d5ba;
+    color: var(--accent-text);
 }
 
 .edit-input {
     width: 100%;
     padding: 8px;
-    border: 2px solid #4a9d6f;
+    border: 2px solid var(--accent);
     border-radius: 6px;
     font-size: 0.9em;
     text-align: center;
     font-weight: bold;
-    background: #2d2d2d;
-    color: #e8e8e8;
+    background: var(--surface);
+    color: var(--text);
 }
 
 .edit-input:focus {
     outline: none;
-    border-color: #3d7d59;
+    border-color: var(--accent-press);
     box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
 }
 
 .edit-footer-row {
     background: #2d3d2d;
-    border-top: 2px solid #4a9d6f;
+    border-top: 2px solid var(--accent);
     font-weight: bold;
 }
 
@@ -194,7 +194,7 @@
     }
 
     .history-table thead {
-        background: #4a9d6f;
+        background: var(--accent);
     }
 
     .history-table th {
@@ -206,7 +206,7 @@
         position: sticky;
         left: 0;
         z-index: 12;
-        background: #4a9d6f;
+        background: var(--accent);
     }
 
     .history-table td {
@@ -219,7 +219,7 @@
         left: 0;
         z-index: 5;
         min-width: 100px;
-        background: #2d2d2d;
+        background: var(--surface);
     }
 
     .correct-btn {
@@ -249,9 +249,9 @@
 .bonus-input-row input {
     width: 80px;
     padding: 6px;
-    border: 1px solid #555;
-    background: #2d2d2d;
-    color: #e8e8e8;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--text);
     border-radius: 4px;
     font-size: 0.9em;
 }

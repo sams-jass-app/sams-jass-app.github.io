@@ -15,14 +15,14 @@
 }
 
 .team-card {
-    background: #3a3a3a;
+    background: var(--surface-2);
     padding: 20px;
     border-radius: 10px;
-    border-left: 5px solid #4a9d6f;
+    border-left: 5px solid var(--accent);
 }
 
 .team-card h2 {
-    color: #a8d5ba;
+    color: var(--accent-text);
     margin-bottom: 15px;
     font-size: 1.3em;
 }
@@ -44,11 +44,11 @@
 .team-name-input {
     width: 100%;
     padding: 10px;
-    border: 2px solid #444;
+    border: 2px solid var(--line-strong);
     border-radius: 8px;
     font-size: 1em;
-    background-color: #2d2d2d;
-    color: #e8e8e8;
+    background-color: var(--surface);
+    color: var(--text);
     margin-bottom: 10px;
 }
 
@@ -57,14 +57,14 @@
 }
 
 .logging-section {
-    background: #3a3a3a;
+    background: var(--surface-2);
     padding: 20px;
     border-radius: 10px;
     margin-bottom: 40px;
 }
 
 .logging-section h3 {
-    color: #a8d5ba;
+    color: var(--accent-text);
     margin-bottom: 15px;
     font-size: 1.2em;
 }
@@ -77,9 +77,9 @@
 
 .logging-team-btn {
     padding: 10px 20px;
-    background: #444;
-    color: #e8e8e8;
-    border: 2px solid #4a9d6f;
+    background: var(--surface-3);
+    color: var(--text);
+    border: 2px solid var(--accent);
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
@@ -87,11 +87,11 @@
 }
 
 .logging-team-btn:hover {
-    background: #555;
+    background: var(--surface-3);
 }
 
 .logging-team-btn.active {
-    background: #4a9d6f;
+    background: var(--accent);
     color: #fff;
 }
 
@@ -104,16 +104,16 @@
 }
 
 .all-logged-message {
-    color: #a8d5ba;
+    color: var(--accent-text);
     padding: 20px;
     text-align: center;
 }
 
 .game-select-btn {
     padding: 10px 15px;
-    background: #444;
-    color: #e8e8e8;
-    border: 2px solid #444;
+    background: var(--surface-3);
+    color: var(--text);
+    border: 2px solid var(--line-strong);
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
@@ -121,12 +121,12 @@
 }
 
 .game-select-btn:hover {
-    border-color: #4a9d6f;
+    border-color: var(--accent);
 }
 
 .game-select-btn.active {
-    background: #4a9d6f;
-    border-color: #4a9d6f;
+    background: var(--accent);
+    border-color: var(--accent);
     color: #fff;
 }
 
@@ -142,7 +142,7 @@
 }
 
 .logging-score-row label {
-    color: #e8e8e8;
+    color: var(--text);
     min-width: 100px;
     font-weight: bold;
 }
@@ -150,24 +150,24 @@
 .logging-input {
     width: 120px;
     padding: 8px;
-    border: 2px solid #444;
+    border: 2px solid var(--line-strong);
     border-radius: 5px;
-    background-color: #3a3a3a;
-    color: #e8e8e8;
+    background-color: var(--surface-2);
+    color: var(--text);
     font-size: 0.9em;
 }
 
 .logging-input:focus {
     outline: none;
-    border-color: #4a9d6f;
+    border-color: var(--accent);
     box-shadow: 0 0 5px rgba(74, 157, 111, 0.3);
 }
 
 .submit-logging-btn {
     margin-top: 15px;
     padding: 10px 30px;
-    background: #4a9d6f;
-    color: #e8e8e8;
+    background: var(--accent);
+    color: var(--text);
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -176,7 +176,7 @@
 }
 
 .submit-logging-btn:hover {
-    background: #5bb380;
+    background: var(--accent-hover);
 }
 
 .logging-game-row {
@@ -187,18 +187,18 @@
 }
 
 .logging-game-row label {
-    color: #e8e8e8;
+    color: var(--text);
     min-width: 80px;
     font-weight: bold;
 }
 
 .team-score {
     font-size: 2.5em;
-    color: #a8d5ba;
+    color: var(--accent-text);
     font-weight: bold;
     text-align: center;
     padding: 20px;
-    background: #2d2d2d;
+    background: var(--surface);
     border-radius: 8px;
     transition: background-color 0.3s ease;
 }
@@ -222,7 +222,7 @@
 }
 
 .team-max-score span {
-    color: #a8d5ba;
+    color: var(--accent-text);
     font-weight: bold;
 }
 
@@ -242,7 +242,7 @@
 }
 
 .games-table-section h2 {
-    color: #a8d5ba;
+    color: var(--accent-text);
     margin-bottom: 20px;
     font-size: 1.5em;
     font-weight: bold;
@@ -261,7 +261,7 @@
 }
 
 .games-table thead {
-    background: #4a9d6f;
+    background: var(--accent);
     color: #ffffff;
     position: sticky;
     top: 0;
@@ -272,10 +272,10 @@
     padding: 12px;
     text-align: center;
     font-weight: bold;
-    border-bottom: 2px solid #555;
+    border-bottom: 2px solid var(--line-strong);
     white-space: nowrap;
-    background: #4a9d6f !important;
-    color: #ffffff !important;
+    background: var(--surface-3) !important;
+    color: var(--accent-text) !important;
 }
 
 .games-table th:last-child {
@@ -288,13 +288,13 @@
     position: sticky;
     left: 0;
     z-index: 11;
-    background: #4a9d6f !important;
-    color: #ffffff !important;
+    background: var(--surface-3) !important;
+    color: var(--accent-text) !important;
     border-top-left-radius: 12px;
 }
 
 .games-table tbody tr {
-    background-color: #3a3a3a;
+    background-color: var(--surface-2);
     transition: background-color 0.2s ease;
 }
 
@@ -305,8 +305,8 @@
 .games-table td {
     padding: 12px;
     text-align: center;
-    border-bottom: 1px solid #555;
-    color: #e8e8e8;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--text);
 }
 
 .games-table tr:last-child td {
@@ -323,7 +323,7 @@
 
 .games-table td:first-child {
     font-weight: bold;
-    background: #4a9d6f;
+    background: var(--accent);
     color: #ffffff;
     text-align: left;
     padding-left: 15px;
@@ -335,10 +335,10 @@
 
 .games-table td.drag-handle {
     font-weight: bold;
-    background: #2d2d2d;
+    background: var(--surface);
     text-align: left;
     padding-left: 15px;
-    color: #a8d5ba;
+    color: var(--accent-text);
     position: sticky;
     left: 0;
     z-index: 5;
@@ -378,7 +378,7 @@
     border: none;
     border-radius: 5px;
     background-color: transparent;
-    color: #a8d5ba;
+    color: var(--accent-text);
     font-size: 0.95em;
     text-align: center;
     font-weight: bold;
@@ -391,7 +391,7 @@
 
 .score-input:not([readonly]):focus {
     outline: none;
-    border: 2px solid #4a9d6f;
+    border: 2px solid var(--accent);
     border-radius: 5px;
     background-color: #333;
     box-shadow: 0 0 8px rgba(74, 157, 111, 0.4);
@@ -401,25 +401,25 @@
 
 .edit-mode .score-input {
     cursor: pointer;
-    border: 2px solid #4a9d6f;
+    border: 2px solid var(--accent);
     border-radius: 6px;
     font-size: 1em;
     text-align: center;
     font-weight: bold;
-    background: #2d2d2d;
-    color: #e8e8e8;
+    background: var(--surface);
+    color: var(--text);
     padding: 8px;
 }
 
 .edit-mode .score-input:hover {
-    border-color: #3d7d59;
+    border-color: var(--accent-press);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
 }
 
 .edit-mode .score-input:focus {
     outline: none;
-    border-color: #3d7d59;
+    border-color: var(--accent-press);
     box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
 }
 
@@ -427,24 +427,24 @@
 .edit-input {
     width: 100%;
     padding: 8px;
-    border: 2px solid #4a9d6f;
+    border: 2px solid var(--accent);
     border-radius: 6px;
     font-size: 0.9em;
     text-align: center;
     font-weight: bold;
-    background: #2d2d2d;
-    color: #e8e8e8;
+    background: var(--surface);
+    color: var(--text);
 }
 
 .edit-input:focus {
     outline: none;
-    border-color: #3d7d59;
+    border-color: var(--accent-press);
     box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
 }
 
 .edit-footer-row {
     background: #2d3d2d;
-    border-top: 2px solid #4a9d6f;
+    border-top: 2px solid var(--accent);
     font-weight: bold;
 }
 
@@ -467,12 +467,12 @@
 }
 
 .edit-btn {
-    background: #4a9d6f;
-    color: #e8e8e8;
+    background: var(--accent);
+    color: var(--text);
 }
 
 .edit-btn:hover {
-    background: #5bb380;
+    background: var(--accent-hover);
 }
 
 .save-btn {
@@ -486,7 +486,7 @@
 
 .cancel-btn {
     background: #e74c3c;
-    color: #e8e8e8;
+    color: var(--text);
 }
 
 .cancel-btn:hover {
@@ -498,14 +498,14 @@
 }
 
 .settings-section {
-    background: #3a3a3a;
+    background: var(--surface-2);
     padding: 20px;
     border-radius: 10px;
     margin-bottom: 20px;
 }
 
 .settings-section h2 {
-    color: #a8d5ba;
+    color: var(--accent-text);
     margin-bottom: 20px;
     cursor: pointer;
     display: flex;
@@ -527,19 +527,19 @@
     gap: 15px;
     margin-bottom: 20px;
     padding-bottom: 20px;
-    border-bottom: 1px solid #555;
+    border-bottom: 1px solid var(--line-strong);
 }
 
 .card-type-selector label {
-    color: #a8d5ba;
+    color: var(--accent-text);
     font-weight: bold;
 }
 
 .card-type-btn {
     padding: 10px 20px;
-    border: 2px solid #555;
-    background: #2d2d2d;
-    color: #e8e8e8;
+    border: 2px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--text);
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
@@ -547,13 +547,13 @@
 }
 
 .card-type-btn:hover {
-    border-color: #4a9d6f;
-    background: #3a3a3a;
+    border-color: var(--accent);
+    background: var(--surface-2);
 }
 
 .card-type-btn.active {
-    background: #4a9d6f;
-    border-color: #4a9d6f;
+    background: var(--accent);
+    border-color: var(--accent);
     color: #ffffff;
 }
 
@@ -583,12 +583,12 @@
     width: 18px;
     height: 18px;
     cursor: pointer;
-    accent-color: #4a9d6f;
+    accent-color: var(--accent);
 }
 
 .jass-checkbox label {
     cursor: pointer;
-    color: #e8e8e8;
+    color: var(--text);
 }
 
 .action-buttons {
@@ -613,8 +613,8 @@
 
 .reorder-btn {
     padding: 10px 20px;
-    background: #4a9d6f;
-    color: #e8e8e8;
+    background: var(--accent);
+    color: var(--text);
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -623,7 +623,7 @@
 }
 
 .reorder-btn:hover {
-    background: #5bb380;
+    background: var(--accent-hover);
 }
 
 .reorder-btn.active {
@@ -667,14 +667,14 @@
     }
 
     .games-table thead {
-        background: #4a9d6f;
+        background: var(--accent);
         color: #ffffff;
     }
 
     .games-table th {
         padding: 10px 8px;
         font-size: 0.85em;
-        background: #4a9d6f;
+        background: var(--accent);
         color: #ffffff;
     }
 
@@ -682,7 +682,7 @@
         position: sticky;
         left: 0;
         z-index: 12;
-        background: #4a9d6f;
+        background: var(--accent);
         color: #ffffff;
     }
 
@@ -696,7 +696,7 @@
         left: 0;
         z-index: 5;
         min-width: 100px;
-        background: #2d2d2d;
+        background: var(--surface);
     }
 
     .games-table td.drag-handle {
@@ -704,7 +704,7 @@
         left: 0;
         z-index: 5;
         min-width: 100px;
-        background: #2d2d2d;
+        background: var(--surface);
     }
 
     .edit-input {

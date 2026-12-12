@@ -143,9 +143,14 @@ function addRound() {
     game.currentRound++;
 
     saveGame();
+    seating.advance();
     updateUI();
     renderHandwiisButtons();
 }
+
+// Sitzornig & Geber (own name list, Schieber has no player names)
+const seating = Seating.create({ key: 'schieber', mount: 'seatingBar' });
+document.addEventListener('DOMContentLoaded', () => seating.render());
 
 // Calculate Team 2 score automatically
 function calculateTeam2Score() {
@@ -334,7 +339,9 @@ function undoRound(roundNum) {
 
         game.team1.score -= team1ToSubtract;
         game.team2.score -= team2ToSubtract;
+        const wasLastRound = roundIndex === game.rounds.length - 1;
         game.rounds.splice(roundIndex, 1);
+        if (wasLastRound) seating.back();
 
         saveGame();
         updateUI();

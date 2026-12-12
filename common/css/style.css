@@ -6,7 +6,7 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #1a1a1a;
+    background: var(--bg);
     min-height: 100vh;
     padding: 20px;
 }
@@ -14,35 +14,35 @@ body {
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    background: #2d2d2d;
+    background: var(--surface);
     border-radius: 15px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
     overflow: hidden;
 }
 
 header {
-    background: #1a1a1a;
-    color: #e8e8e8;
+    background: var(--bg);
+    color: var(--text);
     padding: 30px 20px;
     text-align: center;
-    border-bottom: 3px solid #4a9d6f;
+    border-bottom: 3px solid var(--accent);
 }
 
 header h1 {
     font-size: 2.5em;
     font-weight: bold;
-    color: #a8d5ba;
+    color: var(--accent-text);
 }
 
 /* Setup Section */
 .setup-section {
     padding: 30px;
-    border-bottom: 2px solid #444;
-    background: #2d2d2d;
+    border-bottom: 2px solid var(--line-strong);
+    background: var(--surface);
 }
 
 .setup-header {
-    color: #a8d5ba;
+    color: var(--accent-text);
     margin-bottom: 20px;
     font-size: 1.5em;
     cursor: pointer;
@@ -53,7 +53,7 @@ header h1 {
 }
 
 .setup-header:hover {
-    color: #7ec990;
+    color: var(--accent-hover);
 }
 
 .players-setup-content {
@@ -83,17 +83,17 @@ header h1 {
     flex: 1;
     min-width: 200px;
     padding: 12px;
-    border: 2px solid #444;
+    border: 2px solid var(--line-strong);
     border-radius: 8px;
     font-size: 1em;
-    background-color: #3a3a3a;
-    color: #e8e8e8;
+    background-color: var(--surface-2);
+    color: var(--text);
     transition: border-color 0.3s;
 }
 
 .players-input input:focus {
     outline: none;
-    border-color: #4a9d6f;
+    border-color: var(--accent);
     box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
 }
 
@@ -119,19 +119,19 @@ button {
 }
 
 .players-input button {
-    background: #4a9d6f;
-    color: #e8e8e8;
+    background: var(--accent);
+    color: var(--text);
 }
 
 .players-input button:hover {
-    background: #3d7d59;
+    background: var(--accent-press);
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(74, 157, 111, 0.3);
 }
 
 .reset-btn {
     background: #d32f2f;
-    color: #e8e8e8;
+    color: var(--text);
 }
 
 .reset-btn.full-width {
@@ -161,20 +161,20 @@ button {
 }
 
 .player-tag {
-    background: #3a3a3a;
+    background: var(--surface-2);
     padding: 10px 15px;
     border-radius: 20px;
     display: flex;
     align-items: center;
     gap: 10px;
     font-weight: 500;
-    color: #e8e8e8;
-    border: 1px solid #555;
+    color: var(--text);
+    border: 1px solid var(--line-strong);
 }
 
 .player-tag button {
     background: #d32f2f;
-    color: #e8e8e8;
+    color: var(--text);
     padding: 5px 10px;
     font-size: 0.8em;
     border-radius: 5px;
@@ -187,12 +187,12 @@ button {
 /* Scores Section */
 .scores-section {
     padding: 30px;
-    border-bottom: 2px solid #444;
-    background: #2d2d2d;
+    border-bottom: 2px solid var(--line-strong);
+    background: var(--surface);
 }
 
 .scores-section h2 {
-    color: #a8d5ba;
+    color: var(--accent-text);
     margin-bottom: 20px;
     font-size: 1.5em;
 }
@@ -204,14 +204,14 @@ button {
 }
 
 .score-card {
-    background: #3a3a3a;
-    color: #e8e8e8;
+    background: var(--surface-2);
+    color: var(--text);
     padding: 20px;
     border-radius: 12px;
     text-align: center;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
     transition: transform 0.3s;
-    border: 2px solid #4a9d6f;
+    border: 2px solid var(--accent);
     position: relative;
 }
 
@@ -219,8 +219,8 @@ button {
     position: absolute;
     top: 10px;
     left: 10px;
-    background: #4a9d6f;
-    color: #1a1a1a;
+    background: var(--accent);
+    color: var(--bg);
     width: 35px;
     height: 35px;
     border-radius: 50%;
@@ -235,7 +235,7 @@ button {
 .score-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 25px rgba(74, 157, 111, 0.2);
-    border-color: #7ec990;
+    border-color: var(--accent-hover);
 }
 
 .score-card .player-name {
@@ -246,7 +246,7 @@ button {
     padding: 8px;
     border-radius: 5px;
     transition: background 0.3s;
-    color: #a8d5ba;
+    color: var(--accent-text);
 }
 
 .score-card .player-name:hover {
@@ -287,28 +287,28 @@ button {
 /* Entry Section */
 .entry-section {
     padding: 30px;
-    border-bottom: 2px solid #444;
-    background: #2d2d2d;
+    border-bottom: 2px solid var(--line-strong);
+    background: var(--surface);
 }
 
 .entry-section h2 {
-    color: #a8d5ba;
+    color: var(--accent-text);
     margin-bottom: 20px;
     font-size: 1.5em;
 }
 
 .round-entry {
-    background: #3a3a3a;
+    background: var(--surface-2);
     padding: 20px;
     border-radius: 12px;
-    border: 1px solid #555;
+    border: 1px solid var(--line-strong);
 }
 
 .round-entry label {
     display: block;
     margin-bottom: 15px;
     font-weight: bold;
-    color: #a8d5ba;
+    color: var(--accent-text);
     font-size: 1.1em;
 }
 
@@ -318,16 +318,16 @@ button {
     gap: 10px;
     margin-bottom: 20px;
     padding: 12px;
-    background: #2d2d2d;
+    background: var(--surface);
     border-radius: 8px;
-    border: 2px solid #4a9d6f;
+    border: 2px solid var(--accent);
     font-weight: bold;
-    color: #a8d5ba;
+    color: var(--accent-text);
 }
 
 .remaining-value {
     font-size: 1.3em;
-    color: #7ec990;
+    color: var(--accent-hover);
     min-width: 50px;
     text-align: right;
 }
@@ -349,23 +349,23 @@ button {
 .bonus-btn {
     width: 100%;
     padding: 12px;
-    border: 2px solid #444;
+    border: 2px solid var(--line-strong);
     border-radius: 8px;
     font-size: 1em;
     font-weight: bold;
     cursor: pointer;
     transition: all 0.3s;
-    background: #3a3a3a;
-    color: #e8e8e8;
+    background: var(--surface-2);
+    color: var(--text);
 }
 
 .handweis-btn {
-    color: #4a9d6f;
-    border-color: #4a9d6f;
+    color: var(--accent);
+    border-color: var(--accent);
 }
 
 .handweis-btn:hover {
-    background: #4a9d6f;
+    background: var(--accent);
     color: #ffffff;
     box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
 }
@@ -382,9 +382,9 @@ button {
 }
 
 .bonus-btn.active {
-    background: #4a9d6f;
+    background: var(--accent);
     color: #ffffff;
-    border-color: #4a9d6f;
+    border-color: var(--accent);
 }
 
 .bonus-btn.active.tischweis-btn {
@@ -397,8 +397,8 @@ button {
     top: 100%;
     left: 0;
     right: 0;
-    background: #3a3a3a;
-    border: 2px solid #444;
+    background: var(--surface-2);
+    border: 2px solid var(--line-strong);
     border-radius: 8px;
     padding: 15px;
     margin-top: 5px;
@@ -414,7 +414,7 @@ button {
     display: block;
     font-weight: bold;
     margin-bottom: 8px;
-    color: #a8d5ba;
+    color: var(--accent-text);
 }
 
 .player-buttons-wrapper {
@@ -432,10 +432,10 @@ button {
 
 .double-btn {
     padding: 8px 12px;
-    border: 2px solid #444;
+    border: 2px solid var(--line-strong);
     border-radius: 6px;
-    background: #3a3a3a;
-    color: #a8d5ba;
+    background: var(--surface-2);
+    color: var(--accent-text);
     font-weight: bold;
     cursor: pointer;
     transition: all 0.3s;
@@ -444,7 +444,7 @@ button {
 }
 
 .double-btn:hover {
-    border-color: #4a9d6f;
+    border-color: var(--accent);
     background: #2d4d3a;
 }
 
@@ -456,10 +456,10 @@ button {
 
 .player-btn {
     padding: 8px 12px;
-    border: 2px solid #444;
+    border: 2px solid var(--line-strong);
     border-radius: 6px;
-    background: #3a3a3a;
-    color: #a8d5ba;
+    background: var(--surface-2);
+    color: var(--accent-text);
     font-weight: bold;
     cursor: pointer;
     transition: all 0.3s;
@@ -467,14 +467,14 @@ button {
 }
 
 .player-btn:hover {
-    border-color: #4a9d6f;
+    border-color: var(--accent);
     background: #2d4d3a;
 }
 
 .player-btn.active {
-    background: #4a9d6f;
+    background: var(--accent);
     color: #ffffff;
-    border-color: #4a9d6f;
+    border-color: var(--accent);
 }
 
 .points-buttons {
@@ -495,12 +495,12 @@ button {
 
 .bonus-dropdown .handweis-btn~.points-buttons button,
 .handweis-dropdown .points-buttons button {
-    background: #4a9d6f;
+    background: var(--accent);
     color: #ffffff;
 }
 
 .handweis-dropdown .points-buttons button:hover {
-    background: #3d7d59;
+    background: var(--accent-press);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
 }
@@ -520,14 +520,14 @@ button {
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 20px;
-    background: #3a3a3a;
+    background: var(--surface-2);
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .entry-table thead {
-    background: #4a9d6f;
+    background: var(--accent);
     color: #ffffff;
 }
 
@@ -540,25 +540,25 @@ button {
 .entry-table td {
     padding: 12px;
     text-align: center;
-    border-bottom: 1px solid #555;
-    color: #e8e8e8;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--text);
 }
 
 .entry-table input {
     width: 100%;
     padding: 10px;
-    border: 2px solid #555;
+    border: 2px solid var(--line-strong);
     border-radius: 5px;
     font-size: 1em;
     text-align: center;
-    background-color: #2d2d2d;
-    color: #e8e8e8;
+    background-color: var(--surface);
+    color: var(--text);
 }
 
 .entry-table input:focus {
     outline: none;
-    border-color: #4a9d6f;
-    background: #2d2d2d;
+    border-color: var(--accent);
+    background: var(--surface);
     box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
 }
 
@@ -582,7 +582,7 @@ button {
     .entry-table tr {
         display: grid;
         grid-template-columns: 1fr;
-        background: #3a3a3a;
+        background: var(--surface-2);
         border-radius: 8px;
         padding: 15px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
@@ -600,7 +600,7 @@ button {
     .entry-table td::before {
         content: attr(data-player);
         font-weight: bold;
-        color: #a8d5ba;
+        color: var(--accent-text);
         margin-right: 10px;
     }
 
@@ -610,15 +610,15 @@ button {
 }
 
 .submit-btn {
-    background: #4a9d6f;
-    color: #1a1a1a;
+    background: var(--accent);
+    color: var(--bg);
     width: 100%;
     padding: 15px;
     font-size: 1.1em;
 }
 
 .submit-btn:hover {
-    background: #3d7d59;
+    background: var(--accent-press);
     box-shadow: 0 5px 15px rgba(74, 157, 111, 0.3);
 }
 
@@ -629,12 +629,12 @@ button {
 /* History Section */
 .history-section {
     padding: 30px;
-    background: #2d2d2d;
-    border-top: 2px solid #444;
+    background: var(--surface);
+    border-top: 2px solid var(--line-strong);
 }
 
 .history-section h2 {
-    color: #a8d5ba;
+    color: var(--accent-text);
     margin-bottom: 20px;
     font-size: 1.5em;
 }
@@ -650,14 +650,14 @@ button {
 .history-table {
     width: 100%;
     border-collapse: collapse;
-    background: #3a3a3a;
+    background: var(--surface-2);
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     min-width: 100%;
 }
 
 .history-table thead {
-    background: #4a9d6f;
+    background: var(--accent);
     color: #ffffff;
     position: sticky;
     top: 0;
@@ -668,7 +668,7 @@ button {
     padding: 12px;
     text-align: center;
     font-weight: bold;
-    border-bottom: 2px solid #555;
+    border-bottom: 2px solid var(--line-strong);
     white-space: nowrap;
 }
 
@@ -687,16 +687,16 @@ button {
 .history-table td {
     padding: 12px;
     text-align: center;
-    border-bottom: 1px solid #555;
-    color: #e8e8e8;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--text);
 }
 
 .history-table td.player-col {
     font-weight: bold;
-    background: #2d2d2d;
+    background: var(--surface);
     text-align: left;
     padding-left: 15px;
-    color: #a8d5ba;
+    color: var(--accent-text);
     position: sticky;
     left: 0;
     z-index: 5;
@@ -710,8 +710,8 @@ button {
 }
 
 .correct-btn {
-    background: #4a9d6f;
-    color: #1a1a1a;
+    background: var(--accent);
+    color: var(--bg);
     padding: 8px 16px;
     border: none;
     border-radius: 6px;
@@ -723,7 +723,7 @@ button {
 }
 
 .correct-btn:hover {
-    background: #3d7d59;
+    background: var(--accent-press);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
 }
@@ -735,42 +735,42 @@ button {
 .edit-score-input {
     width: 100%;
     padding: 8px;
-    border: 2px solid #4a9d6f;
+    border: 2px solid var(--accent);
     border-radius: 6px;
     font-size: 1em;
     text-align: center;
     font-weight: bold;
-    background: #2d2d2d;
-    color: #e8e8e8;
+    background: var(--surface);
+    color: var(--text);
 }
 
 .edit-score-input:focus {
     outline: none;
-    border-color: #3d7d59;
+    border-color: var(--accent-press);
     box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
 }
 
 .edit-bonus-input {
     width: 60px;
     padding: 6px;
-    border: 2px solid #4a9d6f;
+    border: 2px solid var(--accent);
     border-radius: 4px;
     font-size: 0.9em;
     text-align: center;
     font-weight: bold;
-    background: #2d2d2d;
-    color: #e8e8e8;
+    background: var(--surface);
+    color: var(--text);
 }
 
 .edit-bonus-input:focus {
     outline: none;
-    border-color: #3d7d59;
+    border-color: var(--accent-press);
     box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
 }
 
 .save-btn {
-    background: #4a9d6f;
-    color: #1a1a1a;
+    background: var(--accent);
+    color: var(--bg);
     padding: 8px 12px;
     border: none;
     border-radius: 6px;
@@ -783,14 +783,14 @@ button {
 }
 
 .save-btn:hover {
-    background: #3d7d59;
+    background: var(--accent-press);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
 }
 
 .cancel-btn {
     background: #d32f2f;
-    color: #e8e8e8;
+    color: var(--text);
     padding: 8px 12px;
     border: none;
     border-radius: 6px;
@@ -808,7 +808,7 @@ button {
 }
 
 .history-table tbody tr:hover {
-    background: #4a4a4a;
+    background: var(--surface-3);
 }
 
 .bonus-row {
@@ -822,12 +822,12 @@ button {
 
 .bonus-label {
     font-weight: bold;
-    color: #a8d5ba;
+    color: var(--accent-text);
 }
 
 .edit-btn {
-    background: #4a9d6f;
-    color: #1a1a1a;
+    background: var(--accent);
+    color: var(--bg);
     padding: 6px 12px;
     border: none;
     border-radius: 6px;
@@ -839,7 +839,7 @@ button {
 }
 
 .edit-btn:hover {
-    background: #3d7d59;
+    background: var(--accent-press);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
 }
@@ -851,24 +851,24 @@ button {
 .edit-input {
     width: 100%;
     padding: 8px;
-    border: 2px solid #4a9d6f;
+    border: 2px solid var(--accent);
     border-radius: 6px;
     font-size: 0.9em;
     text-align: center;
     font-weight: bold;
-    background: #2d2d2d;
-    color: #e8e8e8;
+    background: var(--surface);
+    color: var(--text);
 }
 
 .edit-input:focus {
     outline: none;
-    border-color: #3d7d59;
+    border-color: var(--accent-press);
     box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
 }
 
 .edit-footer-row {
     background: #2d3d2d;
-    border-top: 2px solid #4a9d6f;
+    border-top: 2px solid var(--accent);
     font-weight: bold;
 }
 
@@ -897,7 +897,7 @@ button {
     }
 
     .history-table thead {
-        background: #4a9d6f;
+        background: var(--accent);
     }
 
     .history-table th {
@@ -909,7 +909,7 @@ button {
         position: sticky;
         left: 0;
         z-index: 12;
-        background: #4a9d6f;
+        background: var(--accent);
     }
 
     .history-table td {
@@ -922,7 +922,7 @@ button {
         left: 0;
         z-index: 5;
         min-width: 100px;
-        background: #2d2d2d;
+        background: var(--surface);
     }
 
     .correct-btn {

@@ -18,21 +18,21 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #2d2d2d;
+    background: var(--surface);
     color: #888;
     font-weight: bold;
-    border: 2px solid #444;
+    border: 2px solid var(--line-strong);
 }
 
 .figg-seq-item.done {
-    background: #3d7d59;
-    border-color: #3d7d59;
-    color: #e8e8e8;
+    background: var(--accent-press);
+    border-color: var(--accent-press);
+    color: var(--text);
 }
 
 .figg-seq-item.current {
-    border-color: #a8d5ba;
-    color: #a8d5ba;
+    border-color: var(--accent-text);
+    color: var(--accent-text);
     transform: scale(1.15);
 }
 
@@ -43,7 +43,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    background: #3a3a3a;
+    background: var(--surface-2);
     border-radius: 8px;
     padding: 12px 15px;
     margin-bottom: 10px;
@@ -52,7 +52,7 @@
 
 .figg-player-label {
     font-weight: bold;
-    color: #a8d5ba;
+    color: var(--accent-text);
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -65,7 +65,7 @@
 }
 
 .figg-hint strong {
-    color: #e8e8e8;
+    color: var(--text);
 }
 
 .figg-value-buttons {
@@ -77,10 +77,11 @@
 .figg-value-btn {
     width: 44px;
     height: 44px;
+    padding: 0;
     border-radius: 8px;
-    border: 2px solid #4a9d6f;
-    background: #2d2d2d;
-    color: #e8e8e8;
+    border: 2px solid var(--accent);
+    background: var(--surface);
+    color: var(--text);
     font-size: 1.1em;
     font-weight: bold;
     cursor: pointer;
@@ -88,11 +89,11 @@
 }
 
 .figg-value-btn:hover:not(:disabled) {
-    background: #3d7d59;
+    background: var(--accent-press);
 }
 
 .figg-value-btn.active {
-    background: #4a9d6f;
+    background: var(--accent);
     color: #ffffff;
     box-shadow: 0 0 10px rgba(74, 157, 111, 0.6);
 }
@@ -116,7 +117,7 @@
     text-align: center;
     font-size: 1.6em;
     font-weight: bold;
-    color: #a8d5ba;
+    color: var(--accent-text);
     margin: 20px 0;
 }
 
@@ -130,13 +131,13 @@
 .history-table {
     width: 100%;
     border-collapse: collapse;
-    background: #3a3a3a;
+    background: var(--surface-2);
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .history-table thead {
-    background: #4a9d6f;
+    background: var(--accent);
     color: #ffffff;
 }
 
@@ -144,15 +145,15 @@
     padding: 10px 8px;
     text-align: center;
     font-weight: bold;
-    border-bottom: 2px solid #555;
+    border-bottom: 2px solid var(--line-strong);
     white-space: nowrap;
 }
 
 .history-table td {
     padding: 8px;
     text-align: center;
-    border-bottom: 1px solid #555;
-    color: #e8e8e8;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--text);
 }
 
 .history-table th.player-col,
@@ -165,18 +166,18 @@
 }
 
 .history-table th.player-col {
-    background: #4a9d6f;
+    background: var(--accent);
 }
 
 .history-table td.player-col {
     font-weight: bold;
-    background: #2d2d2d;
-    color: #a8d5ba;
+    background: var(--surface);
+    color: var(--accent-text);
     min-width: 90px;
 }
 
 .history-table th.figg-current-col {
-    background: #3d7d59;
+    background: var(--accent-press);
 }
 
 .history-table td.figg-current-col {
@@ -212,19 +213,19 @@
 
 .figg-matches-title {
     margin-top: 25px;
-    color: #a8d5ba;
+    color: var(--accent-text);
 }
 
 .figg-match-row {
-    background: #3a3a3a;
+    background: var(--surface-2);
     border-radius: 8px;
     padding: 10px 15px;
     margin-top: 8px;
-    color: #e8e8e8;
+    color: var(--text);
 }
 
 .figg-match-winner {
-    color: #a8d5ba;
+    color: var(--accent-text);
     font-weight: bold;
 }
 
@@ -250,5 +251,79 @@
     .figg-value-btn {
         width: 40px;
         height: 40px;
+    }
+}
+
+/* ---------- Refresh tweaks ---------- */
+
+.figg-player-row {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    box-shadow: none;
+    border-radius: 12px;
+}
+
+.figg-value-btn {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+}
+
+.figg-value-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b1a12;
+    box-shadow: none;
+}
+
+.entry-section .points-remaining .remaining-value {
+    font-size: 1em;
+    text-align: left;
+}
+
+.figg-undo {
+    margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+    .figg-player-row {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .figg-player-label {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+    }
+
+    .figg-value-buttons {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+    }
+
+    .figg-value-btn {
+        width: auto;
+        height: 42px;
+        padding: 0;
+        min-width: 0;
+    }
+
+    .figg-sequence {
+        flex-wrap: nowrap;
+        gap: 4px;
+    }
+
+    .figg-seq-item {
+        width: 26px;
+        height: 26px;
+        font-size: 0.8em;
+    }
+
+    .history-table td,
+    .history-table th {
+        min-width: 34px;
     }
 }
