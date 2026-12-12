@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jass Figg de Nachber Score Tracker</title>
+    <link rel="stylesheet" href="../../common/css/common.css">
+    <link rel="stylesheet" href="../../common/css/style.css">
+    <link rel="stylesheet" href="figg.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a href="../../index.html" class="back-button" title="Back to Home">← zrugg</a>
+            <h1>🂱 Figg de Nachber 🂱</h1>
+        </header>
+
+        <!-- Score Visualization -->
+        <div class="scores-section">
+            <h2>Zwüschestand</h2>
+            <div class="scores-grid" id="scoresGrid"></div>
+        </div>
+
+        <!-- Round Entry -->
+        <div class="entry-section">
+            <h2 id="entryTitle">Rundi</h2>
+            <div class="round-entry" id="roundEntry"></div>
+        </div>
+
+        <!-- Rounds History -->
+        <div class="history-section">
+            <h2>Spiel Verlauf</h2>
+            <div class="history-table-wrapper" id="roundsHistory"></div>
+            <div id="matchesHistory"></div>
+        </div>
+
+        <!-- Players Setup -->
+        <div class="setup-section">
+            <h2 onclick="togglePlayersSection()" class="setup-header">⚙️ Istellige</h2>
+            <div id="playersSetup" class="players-setup-content hidden">
+                <button onclick="resetGame()" class="reset-btn full-width">Spiel Resete</button>
+                <div class="players-input">
+                    <input type="text" id="playerInput" placeholder="Spielername (max 4)" />
+                    <button onclick="addPlayer()">Spieler Hinzuefüege</button>
+                </div>
+                <div class="players-list">
+                    <div id="playersList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="figg.js"></script>
+</body>
+
+</html>
