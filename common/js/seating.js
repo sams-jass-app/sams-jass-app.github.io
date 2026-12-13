@@ -18,7 +18,7 @@ const Seating = (() => {
         })[c]);
     }
 
-    function create({ key, mount, getNames, setOrder }) {
+    function create({ key, mount, getNames, setOrder, onChange }) {
         const storageKey = `jassSeating-${key}`;
         const synced = typeof getNames === 'function';
         let state = { names: [], dealer: 0, dealerName: null };
@@ -57,6 +57,7 @@ const Seating = (() => {
             state.dealerName = list[state.dealer];
             save();
             render();
+            if (onChange) onChange();
         }
 
         function applyOrder(newNames) {
@@ -167,6 +168,11 @@ const Seating = (() => {
             advance() { setDealer(dealerIndex() + 1); },
             back() { setDealer(dealerIndex() - 1); },
             setDealer,
+            dealerName() {
+                const list = names();
+                const d = dealerIndex();
+                return d === -1 ? null : list[d];
+            },
             move,
             addName,
             removeName,

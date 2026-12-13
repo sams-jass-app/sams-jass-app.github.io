@@ -327,3 +327,200 @@
         min-width: 34px;
     }
 }
+
+/* ---------- Dealer highlight & row score ---------- */
+
+/* Rows: name + score on top, buttons below (all screen sizes) */
+.figg-player-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.figg-player-label {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.figg-player-name {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.figg-row-score {
+    margin-left: auto;
+    font-size: 1.15em;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.figg-value-buttons {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+}
+
+.figg-value-btn,
+.figg-value-btn:hover {
+    width: auto;
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+}
+
+.figg-player-row.is-dealer {
+    border-color: var(--warn);
+    background: linear-gradient(90deg, rgba(240, 164, 58, 0.12), var(--surface-2) 60%);
+}
+
+.figg-dealer-mark {
+    font-size: 1.1em;
+}
+
+/* Score card of the dealer */
+.score-card.is-dealer {
+    border-color: var(--warn);
+    box-shadow: inset 0 0 0 1px var(--warn);
+}
+
+.dealer-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(240, 164, 58, 0.16);
+    color: var(--warn);
+    font-size: 0.78em;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .figg-value-btn,
+    .figg-value-btn:hover {
+        height: 40px;
+    }
+}
+
+/* ---------- Phase colours: Aasäge (blue) vs. Gmacht (green) ---------- */
+
+.entry-section.phase-bet {
+    --phase: #5b9cf0;
+    --phase-soft: rgba(91, 156, 240, 0.14);
+    --phase-ink: #0a1628;
+}
+
+.entry-section.phase-made {
+    --phase: var(--accent);
+    --phase-soft: var(--accent-soft);
+    --phase-ink: #0b1a12;
+}
+
+.entry-section.phase-bet,
+.entry-section.phase-made {
+    border-color: var(--phase);
+    border-top-width: 4px;
+    background: linear-gradient(180deg, var(--phase-soft), var(--surface) 140px);
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.phase-bet h2,
+.phase-made h2 {
+    color: var(--phase);
+}
+
+.figg-phase-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.figg-phase-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.figg-phase-step span {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    background: var(--surface-3);
+}
+
+.figg-phase-step.active {
+    background: var(--phase);
+    border-color: var(--phase);
+    color: var(--phase-ink);
+}
+
+.figg-phase-step.active span {
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.figg-phase-step.done {
+    color: var(--text);
+}
+
+.figg-phase-step.done span::before {
+    content: "✓";
+}
+
+.figg-phase-step.done span {
+    font-size: 0;
+}
+
+.figg-phase-step.done span::before {
+    font-size: 12px;
+}
+
+.figg-phase-hint {
+    text-align: center;
+    color: var(--phase);
+    font-weight: 600;
+    font-size: 0.9em;
+    margin-bottom: 14px;
+}
+
+.phase-bet .figg-value-btn.active,
+.phase-made .figg-value-btn.active {
+    background: var(--phase);
+    border-color: var(--phase);
+    color: var(--phase-ink);
+}
+
+.phase-bet .figg-value-btn:hover:not(:disabled):not(.active),
+.phase-made .figg-value-btn:hover:not(:disabled):not(.active) {
+    background: var(--phase-soft);
+}
+
+.phase-bet .figg-seq-item.current,
+.phase-made .figg-seq-item.current {
+    border-color: var(--phase);
+    color: var(--phase);
+}
+
+.phase-bet .submit-btn,
+.phase-made .figg-actions .submit-btn {
+    background: var(--phase);
+    color: var(--phase-ink);
+}
+
+.phase-bet .figg-hint strong,
+.phase-made .figg-hint strong {
+    color: #5b9cf0; /* the bet always shows in the betting colour */
+}
