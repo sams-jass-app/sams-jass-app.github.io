@@ -289,6 +289,10 @@ const seating = Seating.create({
         game.players = names.map(n => game.players.find(p => p.name === n));
         saveGame();
         updateUI();
+    },
+    onChange: () => {
+        updateScoresDisplay();
+        updateRoundEntry();
     }
 });
 
@@ -313,29 +317,23 @@ function updateScoresDisplay() {
         return;
     }
 
-    // Highest points = 1st place
-    const items = game.players
-        .map(p => ({ p, total: totalFor(p.id) }))
-        .sort((a, b) => b.total - a.total);
-
-    let rank = 0;
-    let prev = null;
-    items.forEach((item, i) => {
-        if (item.total !== prev) {
-            rank = i + 1;
-            prev = item.total;
-        }
-        item.rank = rank;
+    // Cards stay in seating order; the badge shows the rank (highest points = 1)
+    const items = game.players.map(p => ({ p, total: totalFor(p.id) }));
+    items.forEach(item => {
+        item.rank = 1 + items.filter(o => o.total > item.total).length;
     });
 
     const last = game.rounds[game.rounds.length - 1];
+    const dealer = seating.dealerName();
+    grid.classList.add('fixed-order');
 
     grid.innerHTML = items.map(({ p, total, rank }) => {
         const lastPts = last ? roundPoints(last.bets[p.id], last.made[p.id]) : null;
         const lastText = lastPts === null ? 'no kei Rundi gspillt' : `letschti Rundi ${lastPts > 0 ? '+' : ''}${lastPts}`;
         return `
-            <div class="score-card">
+            <div class="score-card${rank === 1 && game.rounds.length > 0 ? ' is-leader' : ''}${p.name === dealer ? ' is-dealer' : ''}">
                 <div class="rank-badge">${rank}</div>
+                ${p.name === dealer ? '<div class="dealer-badge" title="Git">🃏 git</div>' : ''}
                 <div class="player-name" onclick="editPlayerName(${p.id})">${escapeHtml(p.name)}</div>
                 <div class="score-value">${total}</div>
                 <div class="last-round-score">${lastText}</div>
@@ -367,6 +365,8 @@ function sequenceStrip() {
 function updateRoundEntry() {
     const title = document.getElementById('entryTitle');
     const entry = document.getElementById('roundEntry');
+    const section = entry.closest('.entry-section');
+    section.classList.remove('phase-bet', 'phase-made');
 
     if (game.players.length < 2) {
         title.textContent = 'Rundi';
@@ -388,17 +388,23 @@ function updateRoundEntry() {
     const roundNo = game.rounds.length + 1;
     const cards = currentCards();
     const betting = !game.pendingBets;
+    section.classList.add(betting ? 'phase-bet' : 'phase-made');
     title.textContent = `Rundi ${roundNo}/${ROUND_CARDS.length} · ${cards} Charte · ${betting ? 'Aasäge' : 'Gmacht'}`;
 
+    const dealer = seating.dealerName();
     const rows = game.players.map(p => {
         const prev = previousBet(p.id);
         const info = betting
             ? (prev === 0 ? '<span class="figg-hint">kei 0 (letschti Rundi 0)</span>' : '')
             : `<span class="figg-hint">aagseit: <strong>${game.pendingBets[p.id]}</strong></span>`;
         return `
-            <div class="figg-player-row">
-                <div class="figg-player-label">${escapeHtml(p.name)} ${info}</div>
-                ${valueButtons(p.id, cards, selection[p.id], betting && prev === 0)}
+            <div class="figg-player-row${p.name === dealer ? ' is-dealer' : ''}">
+                <div class="figg-player-label">
+                    <span class="figg-player-name">${p.name === dealer ? '<span class="figg-dealer-mark" title="Git">🃏</span>' : ''}${escapeHtml(p.name)}</span>
+                    ${info}
+                    <span class="figg-row-score">${totalFor(p.id)}</span>
+                </div>
+                ${valueButtons(p.id, betting ? cards + 1 : cards, selection[p.id], betting && prev === 0)}
             </div>
         `;
     }).join('');
@@ -418,6 +424,11 @@ function updateRoundEntry() {
     }
 
     entry.innerHTML = `
+        <div class="figg-phase-steps">
+            <div class="figg-phase-step ${betting ? 'active' : 'done'}"><span>1</span> Aasäge</div>
+            <div class="figg-phase-step ${betting ? '' : 'active'}"><span>2</span> Gmacht</div>
+        </div>
+        <p class="figg-phase-hint">${betting ? 'Wie vill Stich macht jede?' : 'Wie vill Stich het jede gmacht?'}</p>
         ${sequenceStrip()}
         ${rows}
         <div class="points-remaining"><span class="remaining-value ${statusClass}">${statusText}</span></div>
