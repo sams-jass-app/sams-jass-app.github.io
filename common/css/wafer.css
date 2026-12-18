@@ -47,7 +47,7 @@
 .correct-btn:hover {
     background: #3d7d59;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .history-table tbody tr:hover {

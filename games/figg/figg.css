@@ -95,7 +95,7 @@
 .figg-value-btn.active {
     background: var(--accent);
     color: #ffffff;
-    box-shadow: 0 0 10px rgba(74, 157, 111, 0.6);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .figg-value-btn:disabled {
@@ -177,11 +177,12 @@
 }
 
 .history-table th.figg-current-col {
-    background: var(--accent-press);
+    background: var(--accent);
+    color: var(--accent-ink);
 }
 
 .history-table td.figg-current-col {
-    background: #33443a;
+    background: var(--surface-3);
 }
 
 .figg-cell-detail {
@@ -271,7 +272,7 @@
 .figg-value-btn.active {
     background: var(--accent);
     border-color: var(--accent);
-    color: #0b1a12;
+    color: var(--accent-ink);
     box-shadow: none;
 }
 
@@ -402,7 +403,7 @@
     --phase: var(--accent);
     --phase-soft: var(--accent-soft);
     --phase-text: var(--accent-text);
-    --phase-ink: #0b1a12;
+    --phase-ink: var(--accent-ink);
 }
 
 .entry-section.phase-bet,

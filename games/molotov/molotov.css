@@ -137,7 +137,7 @@
 .edit-bonus-input:focus {
     outline: none;
     border-color: var(--accent-press);
-    box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .bonus-label {
@@ -160,7 +160,7 @@
 .edit-input:focus {
     outline: none;
     border-color: var(--accent-press);
-    box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .edit-footer-row {
