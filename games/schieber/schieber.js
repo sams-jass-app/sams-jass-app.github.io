@@ -158,6 +158,76 @@ function updateScoreBar() {
         [{ name: game.team1.name, score: game.team1.score }, { name: game.team2.name, score: game.team2.score }],
         s ? s.dealerTeam() : null
     );
+    updateStats();
+}
+
+// ---------- Fun stats ----------
+function computeStats() {
+    const rounds = game.rounds;
+    const teams = [game.team1, game.team2];
+    const names = teams.map(t => t.name);
+    const raw = (r, i) => (i === 0 ? r.team1Score : r.team2Score) || 0;
+    const weighted = (r, i) => (i === 0 ? r.weightedTeam1Score : r.weightedTeam2Score) ?? raw(r, i);
+    const perTeam = fn => ({ [names[0]]: fn(0), [names[1]]: fn(1) });
+    const stats = [];
+
+    // Wiis in the last 3 rounds (+ the round being played)
+    const recent = rounds.slice(-3);
+    const wiisOf = (list, i) => list.reduce((s, w) => s + (w && w.team === i + 1 ? (w.finalValue || 0) : 0), 0);
+    const wiis = FunStats.leaders(perTeam(i =>
+        recent.reduce((s, r) => s + wiisOf(r.handwiis || [], i), 0) + wiisOf(game.selectedHandwiis || [], i)
+    ), { min: 20 });
+    if (wiis) stats.push({ icon: '👋', title: 'Wiis-Könige', who: wiis.names, text: `+${wiis.value} Wiis i de letschte Runde`, tone: 'warn' });
+
+    // Winning streak (higher raw score) counted back from the latest round
+    let streakTeam = null, streak = 0;
+    for (let k = rounds.length - 1; k >= 0; k--) {
+        const r = rounds[k];
+        const w = raw(r, 0) > raw(r, 1) ? 0 : raw(r, 1) > raw(r, 0) ? 1 : null;
+        if (w === null || (streakTeam !== null && w !== streakTeam)) break;
+        streakTeam = w;
+        streak++;
+    }
+    if (streak >= 2) stats.push({ icon: '🔥', title: 'Im Lauf', who: [names[streakTeam]], text: `het di letschte ${streak} Runde gwunne`, tone: 'good' });
+
+    const matches = FunStats.leaders(perTeam(i => rounds.filter(r => raw(r, i) === 257).length));
+    if (matches) stats.push({ icon: '💯', title: 'Match!', who: matches.names, text: matches.value === 1 ? 'het en Match gmacht' : `${matches.value} Matches gmacht`, tone: 'good' });
+
+    let best = null;
+    rounds.forEach(r => [0, 1].forEach(i => {
+        if (!best || weighted(r, i) > best.value) best = { team: i, value: weighted(r, i), r };
+    }));
+    if (best && best.value > 0 && rounds.length >= 2) {
+        stats.push({ icon: '💥', title: 'Grössti Rundi', who: [names[best.team]], text: `${best.value} Pünkt mit ${best.r.gameType}${best.r.gameWeight > 1 ? ` (×${best.r.gameWeight})` : ''}`, tone: 'good' });
+    }
+
+    if (rounds.length >= 3) {
+        const counts = {};
+        rounds.forEach(r => { counts[r.gameType] = (counts[r.gameType] || 0) + 1; });
+        const fav = FunStats.leaders(counts, { min: 2 });
+        if (fav && fav.names.length === 1) stats.push({ icon: '🎴', title: 'Lieblingsjass', who: fav.names, text: `${fav.value}× gspillt`, tone: 'warn' });
+    }
+
+    // Finish line: estimate the rounds left for the leading team
+    const lead = teams[0].score === teams[1].score ? null : (teams[0].score > teams[1].score ? 0 : 1);
+    if (lead !== null && rounds.length >= 2) {
+        const left = game.targetPoints - teams[lead].score;
+        if (left <= 0) {
+            stats.push({ icon: '🏁', title: 'Am Ziel', who: [names[lead]], text: `het d ${game.targetPoints} Pünkt gschafft!`, tone: 'good' });
+        } else {
+            const avg = rounds.reduce((s, r) => s + weighted(r, lead), 0) / rounds.length;
+            if (avg > 0) {
+                const n = Math.ceil(left / avg);
+                stats.push({ icon: '🏁', title: 'Zielgrade', who: [names[lead]], text: `no öppe ${n} ${n === 1 ? 'Rundi' : 'Runde'} bis ${game.targetPoints}`, tone: 'warn' });
+            }
+        }
+    }
+
+    return stats;
+}
+
+function updateStats() {
+    FunStats.render(computeStats());
 }
 document.addEventListener('DOMContentLoaded', () => seating.render());
 
@@ -975,3 +1045,6 @@ Live.init({
         loadGame();
     }
 });
+
+// ---------- Zueluege (spectator view) ----------
+Spectator.init({ game: 'schieber' });

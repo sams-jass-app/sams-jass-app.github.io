@@ -231,6 +231,57 @@ function updateScoreBar() {
         [{ name: gameState.team1.name, score: gameState.team1.score }, { name: gameState.team2.name, score: gameState.team2.score }],
         s ? s.dealerTeam() : null
     );
+    updateStats();
+}
+
+// ---------- Fun stats ----------
+function computeStats() {
+    const games = gameState.gameOrder.filter(g => gameState.selectedGames.has(g));
+    const teamKeys = ['team1', 'team2'];
+    const names = teamKeys.map(k => gameState[k].name);
+    // Logged results: [{ game, points, factor }]
+    const logged = teamKeys.map(k => games
+        .map((g, idx) => ({ game: g, points: parseInt(gameState[k].games[g]), factor: idx + 1 }))
+        .filter(e => !isNaN(e.points) && gameState[k].games[e.game] !== ''));
+    const perTeam = fn => ({ [names[0]]: fn(0), [names[1]]: fn(1) });
+    const label = g => (['Eichle', 'Rose', 'Schelle', 'Schilte'].includes(g) && gameState.cardType === 'french') ? CARD_EMOJI[g] : g;
+    const stats = [];
+
+    let best = null;
+    logged.forEach((list, i) => list.forEach(e => {
+        const total = e.points * e.factor;
+        if (!best || total > best.total) best = { team: i, total, e };
+    }));
+    if (best && best.total > 0) {
+        stats.push({ icon: '💎', title: 'Bescht Jass', who: [names[best.team]], text: `${best.e.points} × ${best.e.factor} = ${best.total} mit ${label(best.e.game)}`, tone: 'good' });
+    }
+
+    const matches = FunStats.leaders(perTeam(i => logged[i].filter(e => e.points === 257).length));
+    if (matches) stats.push({ icon: '💯', title: 'Match!', who: matches.names, text: matches.value === 1 ? 'het en Match gmacht' : `${matches.value} Matches gmacht`, tone: 'good' });
+
+    const avg = perTeam(i => logged[i].length ? Math.round(logged[i].reduce((s, e) => s + e.points, 0) / logged[i].length) : 0);
+    if (logged[0].length >= 2 && logged[1].length >= 2) {
+        const a = FunStats.leaders(avg);
+        if (a) stats.push({ icon: '📊', title: 'Bessere Schnitt', who: a.names, text: `${a.value} Pünkt pro Jass`, tone: 'good' });
+    }
+
+    const s1 = gameState.team1.score, s2 = gameState.team2.score;
+    if (s1 !== s2 && (logged[0].length || logged[1].length)) {
+        const lead = s1 > s2 ? 0 : 1;
+        stats.push({ icon: '⚖️', title: 'Vorsprung', who: [names[lead]], text: `+${Math.abs(s1 - s2)} Pünkt vorne`, tone: 'warn' });
+    }
+
+    const open = perTeam(i => games.length - logged[i].length);
+    const busy = FunStats.leaders(open, { lowest: true });
+    if (busy && (logged[0].length || logged[1].length)) {
+        stats.push({ icon: '🧮', title: 'Fliissigst', who: busy.names, text: busy.value === 0 ? 'alli Jass gspillt' : `nume no ${busy.value} Jass offe`, tone: 'good' });
+    }
+
+    return stats;
+}
+
+function updateStats() {
+    FunStats.render(computeStats());
 }
 document.addEventListener('DOMContentLoaded', () => seating.render());
 
@@ -558,3 +609,6 @@ Live.init({
         initializeGame();
     }
 });
+
+// ---------- Zueluege (spectator view) ----------
+Spectator.init({ game: 'coifeuer' });

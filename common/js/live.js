@@ -146,9 +146,9 @@ const Live = (() => {
         return `${path}?room=${c}`;
     }
 
-    function shareUrl() {
+    function shareUrl(spectate) {
         const url = new URL(window.location.href);
-        url.search = `?room=${code}`;
+        url.search = spectate ? `?room=${code}&zueluege=1` : `?room=${code}`;
         url.hash = '';
         return url.toString();
     }
@@ -233,9 +233,11 @@ const Live = (() => {
         renderPanel();
     }
 
-    async function share() {
-        const url = shareUrl();
-        const text = `Chum is ${LIVE_GAMES[cfg.game]} Live-Spiel: Code ${code}`;
+    async function share(spectate) {
+        const url = shareUrl(spectate);
+        const text = spectate
+            ? `Lueg bim ${LIVE_GAMES[cfg.game]} zue: Code ${code}`
+            : `Chum is ${LIVE_GAMES[cfg.game]} Live-Spiel: Code ${code}`;
         try {
             if (navigator.share) {
                 await navigator.share({ title: 'Jass Live-Spiel', text, url });
@@ -257,13 +259,19 @@ const Live = (() => {
     function renderButton() {
         const header = document.querySelector('header');
         if (!header || !cfg) return;
+        let box = header.querySelector('.header-actions');
+        if (!box) {
+            box = document.createElement('div');
+            box.className = 'header-actions';
+            header.appendChild(box);
+        }
         let btn = document.getElementById('liveBtn');
         if (!btn) {
             btn = document.createElement('button');
             btn.id = 'liveBtn';
             btn.className = 'live-btn';
             btn.onclick = openPanel;
-            header.appendChild(btn);
+            box.appendChild(btn);
         }
         btn.classList.toggle('is-live', !!code);
         btn.classList.toggle('is-offline', !!code && !online);
@@ -303,7 +311,8 @@ const Live = (() => {
                 <p class="live-sub">Alli wo mit dem Code drin sind, gsehnd d Pünkt live.</p>
                 <div class="live-code">${code}</div>
                 <p id="liveStatus" class="live-status"></p>
-                <button class="submit-btn live-full" onclick="Live.share()">🔗 Link teile</button>
+                <button class="submit-btn live-full" onclick="Live.share(false)">🔗 Link zum Mitspiele</button>
+                <button class="live-secondary" onclick="Live.share(true)">📺 Zueluege-Link (z.B. fürs iPad)</button>
                 <button class="live-leave" onclick="Live.leave()">Live-Spiel verloh</button>
             `
             : `
@@ -353,7 +362,9 @@ const Live = (() => {
             const fromLink = params.get('room');
             if (fromLink) {
                 // Remove ?room= so a later reload doesn't re-join after leaving
-                history.replaceState(null, '', window.location.pathname);
+                params.delete('room');
+                const rest = params.toString();
+                history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : ''));
                 join(fromLink);
                 return;
             }

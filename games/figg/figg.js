@@ -277,7 +277,56 @@ function updateUI() {
     updateRoundEntry();
     updateRoundsHistory();
     updateMatchesHistory();
+    updateStats();
     seating.render();
+}
+
+// ---------- Fun stats ----------
+function computeStats() {
+    const rounds = game.rounds;
+    const byName = fn => Object.fromEntries(game.players.map(p => [p.name, fn(p.id)]));
+    const hit = (r, id) => r.bets[id] === r.made[id];
+
+    // Streak of hits (or misses) counted back from the latest round
+    const streak = (id, wantHit) => {
+        let n = 0;
+        for (let i = rounds.length - 1; i >= 0; i--) {
+            if (hit(rounds[i], id) !== wantHit) break;
+            n++;
+        }
+        return n;
+    };
+
+    const stats = [];
+
+    if (rounds.length >= 2) {
+        const hits = FunStats.leaders(byName(id => rounds.filter(r => hit(r, id)).length));
+        if (hits) stats.push({ icon: '🎯', title: 'Treffsicher', who: hits.names, text: `${hits.value} vo ${rounds.length} Runde genau troffe`, tone: 'good' });
+    }
+
+    const hot = FunStats.leaders(byName(id => streak(id, true)), { min: 2 });
+    if (hot) stats.push({ icon: '🔥', title: 'Heissi Serie', who: hot.names, text: `${hot.value} Treffer am Stück`, tone: 'good' });
+
+    const cold = FunStats.leaders(byName(id => streak(id, false)), { min: 2 });
+    if (cold) stats.push({ icon: '🥶', title: 'Chalti Phase', who: cold.names, text: `${cold.value} Mal am Stück dernebe`, tone: 'bad' });
+
+    const over = FunStats.leaders(byName(id => rounds.reduce((s, r) => s + Math.max(0, r.bets[id] - r.made[id]), 0)), { min: 2 });
+    if (over) stats.push({ icon: '🎈', title: 'Überschätzt', who: over.names, text: `${over.value} Stich z vill aagseit`, tone: 'bad' });
+
+    const under = FunStats.leaders(byName(id => rounds.reduce((s, r) => s + Math.max(0, r.made[id] - r.bets[id]), 0)), { min: 2 });
+    if (under) stats.push({ icon: '🐢', title: 'Tüüfstapler', who: under.names, text: `${under.value} Stich meh gmacht als aagseit`, tone: 'warn' });
+
+    const zero = FunStats.leaders(byName(id => rounds.filter(r => r.bets[id] === 0 && r.made[id] === 0).length));
+    if (zero) stats.push({ icon: '🧘', title: 'Null-Künstler', who: zero.names, text: `${zero.value}× 0 aagseit und 0 gmacht`, tone: 'good' });
+
+    const champ = FunStats.leaders(byName(id => game.wins[id] || 0));
+    if (champ) stats.push({ icon: '🏆', title: 'Serie-Sieger', who: champ.names, text: `${champ.value} grossi Runde gwunne`, tone: 'good' });
+
+    return stats;
+}
+
+function updateStats() {
+    FunStats.render(game.players.length > 1 ? computeStats() : []);
 }
 
 // Seating order = order of game.players
@@ -528,3 +577,6 @@ Live.init({
         updateUI();
     }
 });
+
+// ---------- Zueluege (spectator view) ----------
+Spectator.init({ game: 'figg' });

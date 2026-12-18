@@ -1481,3 +1481,285 @@ header .back-button {
         padding: 6px 10px;
     }
 }
+
+/* ============================================
+   HEADER LAYOUT: back · title · buttons
+   (flex row, so the title never runs into the buttons)
+   ============================================ */
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+header .back-button,
+header .back-button:hover,
+header .back-button:active {
+    position: static;
+    transform: none;
+    flex-shrink: 0;
+}
+
+header h1 {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.live-btn,
+.live-btn:hover,
+.live-btn:active:not(:disabled) {
+    position: static;
+    transform: none;
+}
+
+.spectator-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 0.9em;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--accent-text);
+    border: 1px solid var(--line);
+    cursor: pointer;
+}
+
+.spectator-btn:hover {
+    background: var(--surface-3);
+}
+
+.spectator-btn.active {
+    background: var(--accent);
+    color: #0b1a12;
+    border-color: var(--accent);
+}
+
+.score-bar {
+    flex-basis: 100%;
+    margin-top: 2px;
+}
+
+.live-secondary {
+    width: 100%;
+    padding: 12px;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+}
+
+@media (max-width: 768px) {
+    /* Phones: icons only, the title gets the room */
+    .spectator-btn-label {
+        display: none;
+    }
+
+    .spectator-btn {
+        padding: 6px 10px;
+    }
+
+    header .back-button {
+        padding: 6px 10px;
+    }
+}
+
+/* ============================================
+   ZUELUEGE – spectator view
+   ============================================ */
+
+/* Only the viewing parts stay */
+body.spectator .entry-section,
+body.spectator .setup-section,
+body.spectator .settings-section,
+body.spectator .logging-section,
+body.spectator[data-game="molotov"] .history-section,
+body.spectator[data-game="schieber"] .history-section,
+body.spectator .score-bar,
+body.spectator header .back-button,
+body.spectator .seat-controls,
+body.spectator .seat-edit-btn,
+body.spectator .seat-editor,
+body.spectator .figg-undo,
+body.spectator #matchesHistory {
+    display: none !important;
+}
+
+/* Read-only: no editing by tapping names or cells */
+body.spectator .container > :not(header) {
+    pointer-events: none;
+}
+
+body.spectator .history-table-wrapper,
+body.spectator .table-scroll-wrapper {
+    pointer-events: auto; /* still scrollable */
+}
+
+body.spectator .score-card .player-name,
+body.spectator .team-name-editable {
+    cursor: default;
+}
+
+/* Bigger text on bigger screens */
+body.spectator .container {
+    max-width: none;
+    font-size: clamp(15px, 0.9vw + 6px, 22px);
+}
+
+body.spectator header {
+    position: static;
+}
+
+body.spectator .schieber-container,
+body.spectator .coifeuer-container {
+    display: contents;
+}
+
+/* Team cards side by side even on phones */
+body.spectator .teams-section {
+    grid-template-columns: 1fr 1fr;
+}
+
+body.spectator .scores-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+
+body.spectator .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+/* Phone: compact stack */
+@media (max-width: 819px) {
+    body.spectator .score-card {
+        padding: 36px 10px 10px;
+    }
+
+    body.spectator .score-card .score-value {
+        font-size: 1.8em;
+    }
+
+    body.spectator .stat-card {
+        padding: 8px 10px;
+    }
+}
+
+/* iPad & MacBook: everything on one screen, two columns */
+@media (min-width: 820px) {
+    body.spectator .container {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        column-gap: 0;
+        align-items: start;
+        padding-bottom: 20px;
+    }
+
+    body.spectator header { grid-column: 1 / -1; }
+    body.spectator .seating-section { grid-area: seat; }
+    body.spectator .scores-section { grid-area: scores; }
+    body.spectator .stats-section { grid-area: stats; }
+    body.spectator .history-section { grid-area: hist; }
+    body.spectator .target-score-card { grid-area: target; }
+    body.spectator .teams-section { grid-area: teams; }
+    body.spectator .games-table-section { grid-area: table; }
+
+    body.spectator[data-game="molotov"] .container {
+        grid-template-areas:
+            "head   head"
+            "seat   seat"
+            "scores stats";
+    }
+
+    body.spectator[data-game="figg"] .container {
+        grid-template-areas:
+            "head   head"
+            "seat   seat"
+            "scores stats"
+            "hist   stats";
+        grid-template-rows: auto auto auto 1fr;
+    }
+
+    body.spectator[data-game="schieber"] .container {
+        grid-template-areas:
+            "head   head"
+            "seat   seat"
+            "target stats"
+            "teams  stats";
+    }
+
+    body.spectator[data-game="coifeuer"] .container {
+        grid-template-areas:
+            "head  head"
+            "seat  table"
+            "teams table"
+            "stats table";
+    }
+
+    body.spectator header { grid-area: head; }
+
+    body.spectator .stats-section {
+        align-self: stretch;
+    }
+
+    body.spectator .score-card .score-value,
+    body.spectator .team-card .team-score,
+    body.spectator .target-score-card .target-score-value {
+        font-size: 2.8em;
+    }
+}
+
+/* Score banner always on its own row below title + buttons */
+.score-bar {
+    order: 10;
+}
+
+/* Reserve room for the "git us" badge on every team card,
+   so both cards are the same height whoever deals */
+.teams-section .team-card {
+    padding-top: 34px;
+}
+
+/* Spectator rows: the last row takes up the spare height */
+@media (min-width: 820px) {
+    body.spectator[data-game="schieber"] .container {
+        grid-template-rows: auto auto auto 1fr;
+    }
+
+    body.spectator[data-game="coifeuer"] .container {
+        grid-template-rows: auto auto auto 1fr;
+    }
+
+    body.spectator .teams-section {
+        align-items: stretch;
+    }
+}
+
+/* Spectator: tighter Coiffeur table so it fits on an iPad */
+body.spectator .games-table-section {
+    margin-bottom: 0;
+}
+
+body.spectator .games-table td {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+body.spectator .games-table .score-input {
+    padding: 5px;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.05em;
+    }
+}
