@@ -334,21 +334,7 @@ function computeStats() {
 }
 
 function updateStats() {
-    const section = document.getElementById('statsSection');
-    const grid = document.getElementById('statsGrid');
-    if (!section || !grid) return;
-    const stats = game.players.length > 1 ? computeStats() : [];
-    section.classList.toggle('hidden', stats.length === 0);
-    grid.innerHTML = stats.map(s => `
-        <div class="stat-card stat-${s.tone}">
-            <div class="stat-icon">${s.icon}</div>
-            <div class="stat-body">
-                <div class="stat-title">${s.title}</div>
-                <div class="stat-who">${joinNames(s.who)}</div>
-                <div class="stat-text">${s.text}</div>
-            </div>
-        </div>
-    `).join('');
+    FunStats.render(game.players.length > 1 ? computeStats() : []);
 }
 
 // Seating order = order of game.players (entry & history follow it)
@@ -1048,3 +1034,6 @@ Live.init({
         loadGame();
     }
 });
+
+// ---------- Zueluege (spectator view) ----------
+Spectator.init({ game: 'molotov' });
