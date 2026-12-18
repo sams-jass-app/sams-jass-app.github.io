@@ -371,14 +371,14 @@ button {
 }
 
 .tischweis-btn {
-    color: #f5a623;
-    border-color: #f5a623;
+    color: var(--warn);
+    border-color: var(--warn);
 }
 
 .tischweis-btn:hover {
-    background: #f5a623;
+    background: var(--warn);
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(245, 166, 35, 0.3);
+    box-shadow: 0 4px 12px rgba(240, 164, 58, 0.3);
 }
 
 .bonus-btn.active {
@@ -388,8 +388,8 @@ button {
 }
 
 .bonus-btn.active.tischweis-btn {
-    background: #f5a623;
-    border-color: #f5a623;
+    background: var(--warn);
+    border-color: var(--warn);
 }
 
 .bonus-dropdown {
@@ -506,14 +506,14 @@ button {
 }
 
 .tischweis-dropdown .points-buttons button {
-    background: #f5a623;
+    background: var(--warn);
     color: #ffffff;
 }
 
 .tischweis-dropdown .points-buttons button:hover {
-    background: #e09512;
+    background: var(--warn-press);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(245, 166, 35, 0.3);
+    box-shadow: 0 4px 12px rgba(240, 164, 58, 0.3);
 }
 
 .entry-table {

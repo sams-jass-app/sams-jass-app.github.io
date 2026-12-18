@@ -74,7 +74,20 @@
             <button class="game-button" onclick="window.location.href='games/schieber/schieber.html'">Schieber</button>
             <button class="game-button" onclick="window.location.href='games/figg/figg.html'">Figg de Nachber</button>
         </div>
+        <div class="home-live">
+            <label for="homeLiveCode">📡 Live-Spiel biiträte</label>
+            <div class="live-join">
+                <input type="text" id="homeLiveCode" placeholder="CODE" maxlength="5"
+                    autocapitalize="characters" autocomplete="off" spellcheck="false"
+                    onkeydown="if(event.key==='Enter') Live.joinFromHome(this.value)">
+                <button onclick="Live.joinFromHome(document.getElementById('homeLiveCode').value)">Biiträte</button>
+            </div>
+        </div>
     </div>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="common/js/live.js"></script>
 </body>
 
 </html>

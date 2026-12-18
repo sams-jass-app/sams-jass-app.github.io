@@ -33,6 +33,49 @@ function saveGame() {
     localStorage.setItem('jassGame', JSON.stringify(game));
 }
 
+// ---------- Rounding ----------
+// Every round is rounded on its own (nearest 10, 5 rounds up) and that
+// rounded value is what gets written down and added up.
+function roundPts(raw) {
+    return Math.round((Number(raw) || 0) / 10);
+}
+
+function bonusPts(bonus) {
+    const numValue = parseInt(bonus.value.replace(/[^0-9-]/g, ''));
+    return isNaN(numValue) ? 0 : Math.round(numValue / 10);
+}
+
+// Match: one player makes all 157 points and everyone else 0.
+// He gets 257 (157 + 100) and, since points are bad in Molotov, it
+// counts negative: -257, written as -26.
+const MATCH_POINTS = -257;
+
+function matchPlayer(roundData, players) {
+    if (players.length < 2) return null;
+    const full = players.filter(p => roundData[p] === 157);
+    const others = players.filter(p => roundData[p] !== 157);
+    if (full.length === 1 && others.every(p => (roundData[p] || 0) === 0)) return full[0];
+    return null;
+}
+
+function applyMatchRule(roundData, players) {
+    const p = matchPlayer(roundData, players);
+    if (p) roundData[p] = MATCH_POINTS;
+    return p;
+}
+
+// Written-down total of a player: sum of rounded rounds + Wiis
+function writtenTotal(player) {
+    let total = 0;
+    game.rounds.forEach(round => {
+        if (round[player] !== undefined) total += roundPts(round[player]);
+    });
+    game.bonuses.forEach(bonus => {
+        if (bonus.player === player) total += bonusPts(bonus);
+    });
+    return total;
+}
+
 // Add a new player
 function addPlayer() {
     const input = document.getElementById('playerInput');
@@ -153,11 +196,14 @@ function submitRound() {
     }
 
     if (hasValidInput) {
+        applyMatchRule(roundData, game.players);
+        game.players.forEach(p => { game.roundScores[p] = roundData[p]; });
         const roundWithoutBonuses = {
             ...roundData,
             roundNumber: game.currentRound
         };
         game.rounds.push(roundWithoutBonuses);
+        recalculateScores();
         game.currentRound++;
 
         // Clear inputs
@@ -206,7 +252,103 @@ function updateUI() {
     updateScoresDisplay();
     updateRoundEntry();
     updateRoundsHistory();
+    updateStats();
     seating.render();
+}
+
+// ---------- Fun stats ----------
+// "At the moment" = the last 3 rounds (plus Wiis of the round being played).
+const RECENT_ROUNDS = 3;
+
+function joinNames(names) {
+    return names.length <= 1 ? names.join('') : names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1];
+}
+
+// Players with the highest (or lowest) value; null if nobody qualifies
+function leaders(values, { lowest = false, min = 1 } = {}) {
+    const entries = game.players.map(p => [p, values[p] || 0]);
+    const best = lowest
+        ? Math.min(...entries.map(e => e[1]))
+        : Math.max(...entries.map(e => e[1]));
+    if (!lowest && best < min) return null;
+    const names = entries.filter(e => e[1] === best).map(e => e[0]);
+    if (names.length === game.players.length) return null; // everyone tied: no award
+    return { names, value: best };
+}
+
+function computeStats() {
+    const rounds = [...game.rounds].sort((a, b) => a.roundNumber - b.roundNumber);
+    const recent = rounds.slice(-RECENT_ROUNDS);
+    const firstRecent = recent.length ? recent[0].roundNumber : game.currentRound;
+    const recentBonuses = game.bonuses.filter(b => b.roundNumber >= firstRecent);
+    const zero = () => Object.fromEntries(game.players.map(p => [p, 0]));
+
+    const hand = zero(), tisch = zero(), recentPts = zero(), zeroRounds = zero(), matches = zero();
+    recentBonuses.forEach(b => {
+        if (!(b.player in hand)) return;
+        if (b.type === 'handweis') hand[b.player] += Math.abs(bonusPts(b));
+        else tisch[b.player] += bonusPts(b);
+    });
+    recent.forEach(r => game.players.forEach(p => {
+        if (r[p] !== undefined && r[p] > 0) recentPts[p] += roundPts(r[p]);
+    }));
+    rounds.forEach(r => game.players.forEach(p => {
+        if (r[p] === 0) zeroRounds[p]++;
+        if (r[p] === MATCH_POINTS) matches[p]++;
+    }));
+
+    let biggest = null;
+    rounds.forEach(r => game.players.forEach(p => {
+        const pts = r[p] !== undefined && r[p] > 0 ? roundPts(r[p]) : 0;
+        if (pts > 0 && (!biggest || pts > biggest.value)) biggest = { names: [p], value: pts, round: r.roundNumber };
+    }));
+
+    const recentText = recent.length === 1 ? 'i de letschte Rundi' : `i de letschte ${recent.length} Runde`;
+    const stats = [];
+
+    const h = leaders(hand);
+    if (h) stats.push({ icon: '🔥', title: 'Heiss uf de Hand', who: h.names, text: `−${h.value} Handwiis ${recentText}`, tone: 'good' });
+
+    const t = leaders(tisch);
+    if (t) stats.push({ icon: '🏓', title: 'Tischwiis-Magnet', who: t.names, text: `+${t.value} Tischwiis ${recentText}`, tone: 'warn' });
+
+    if (recent.length > 0) {
+        const v = leaders(recentPts);
+        if (v) stats.push({ icon: '🧲', title: 'Pünkte-Staubsuuger', who: v.names, text: `${v.value} Pünkt ${recentText}`, tone: 'bad' });
+
+        const q = leaders(recentPts, { lowest: true });
+        if (q) stats.push({ icon: '🤫', title: 'De Stilli', who: q.names, text: q.value === 0 ? `kei einzige Punkt ${recentText}` : `nume ${q.value} Pünkt ${recentText}`, tone: 'good' });
+    }
+
+    const z = leaders(zeroRounds, { min: 2 });
+    if (z) stats.push({ icon: '🥷', title: 'Unsichtbar', who: z.names, text: `${z.value}× e Rundi ohni Pünkt`, tone: 'good' });
+
+    if (biggest && rounds.length > 1) {
+        stats.push({ icon: '💥', title: 'Grössti Klatsche', who: biggest.names, text: `${biggest.value} Pünkt i de Rundi ${biggest.round}`, tone: 'bad' });
+    }
+
+    const m = leaders(matches);
+    if (m) stats.push({ icon: '🎉', title: 'Match-Held', who: m.names, text: m.value === 1 ? 'het en Match gmacht' : `${m.value} Matches gmacht`, tone: 'good' });
+
+    return stats;
+}
+
+function updateStats() {
+    const section = document.getElementById('statsSection');
+    const grid = document.getElementById('statsGrid');
+    if (!section || !grid) return;
+    const stats = game.players.length > 1 ? computeStats() : [];
+    section.classList.toggle('hidden', stats.length === 0);
+    grid.innerHTML = stats.map(s => `
+        <div class="stat-card stat-${s.tone}">
+            <div class="stat-icon">${s.icon}</div>
+            <div class="stat-body">
+                <div class="stat-title">${s.title}</div>
+                <div class="stat-who">${joinNames(s.who)}</div>
+                <div class="stat-text">${s.text}</div>
+            </div>
+        </div>
+    `).join('');
 }
 
 // Seating order = order of game.players (entry & history follow it)
@@ -218,8 +360,23 @@ const seating = Seating.create({
         game.players = names;
         saveGame();
         updateUI();
+    },
+    onChange: () => {
+        updateScoresDisplay();
+        markDealerInEntry();
     }
 });
+
+// Highlight the dealer's entry field without re-rendering (keeps typed values)
+function markDealerInEntry() {
+    const dealer = seating.dealerName();
+    document.querySelectorAll('#scoreInputs td[data-player]').forEach(td => {
+        td.classList.toggle('is-dealer', td.dataset.player === dealer);
+    });
+    document.querySelectorAll('#playerHeaders th').forEach((th, i) => {
+        th.classList.toggle('is-dealer', game.players[i] === dealer);
+    });
+}
 
 // Recalculate cumulative scores from all rounds and bonuses
 function recalculateScores() {
@@ -272,13 +429,14 @@ function updateScoresDisplay() {
 
     if (game.players.length === 0) {
         scoresGrid.innerHTML = '<p class="empty-message">Füeg Spieler i de Istellige hinzue zum ihri pünkt z gseh.</p>';
+        ScoreBar.render([]);
         return;
     }
 
     // Calculate rankings - lowest score is 1st place
     const playerScores = game.players.map(p => ({
         player: p,
-        score: game.scores[p]
+        score: writtenTotal(p)
     })).sort((a, b) => a.score - b.score);
 
     const rankings = {};
@@ -298,11 +456,18 @@ function updateScoresDisplay() {
     // (copy first: sorting game.players in place would reorder the entry table)
     const sortedPlayers = [...game.players].sort((a, b) => rankings[a] - rankings[b]);
 
+    const dealerNow = seating.dealerName();
+    ScoreBar.render(sortedPlayers.map(p => ({
+        name: p,
+        score: writtenTotal(p),
+        rank: rankings[p],
+        dealer: p === dealerNow
+    })));
+
     scoresGrid.innerHTML = sortedPlayers.map(player => {
-        const cumulativeScore = game.scores[player];
-        const displayScore = Math.ceil(cumulativeScore / 10);
-        const lastRoundScore = game.roundScores && game.roundScores[player] ? game.roundScores[player] : 0;
-        const displayLastRound = Math.ceil(lastRoundScore / 10);
+        const displayScore = writtenTotal(player);
+        const lastRound = game.rounds[game.rounds.length - 1];
+        const displayLastRound = lastRound && lastRound[player] !== undefined ? roundPts(lastRound[player]) : 0;
         const rank = rankings[player];
 
         // Sum handweis and tischweis values from bonuses array
@@ -311,25 +476,22 @@ function updateScoresDisplay() {
 
         for (const bonus of game.bonuses) {
             if (bonus.player === player) {
-                const value = bonus.value.replace(/[^0-9-]/g, ''); // Extract number
-                const numValue = parseInt(value);
-                if (!isNaN(numValue)) {
-                    if (bonus.type === 'handweis') {
-                        handweisTotal += numValue;
-                    } else {
-                        tischweisTotal += numValue;
-                    }
+                if (bonus.type === 'handweis') {
+                    handweisTotal += bonusPts(bonus);
+                } else {
+                    tischweisTotal += bonusPts(bonus);
                 }
             }
         }
 
-        // Apply rounding to match score display format
-        const displayHandweis = Math.ceil(handweisTotal / 10);
-        const displayTischweis = Math.ceil(tischweisTotal / 10);
+        const displayHandweis = handweisTotal;
+        const displayTischweis = tischweisTotal;
 
+        const isDealer = player === seating.dealerName();
         return `
-            <div class="score-card">
+            <div class="score-card${isDealer ? ' is-dealer' : ''}">
                 <div class="rank-badge">${rank}</div>
+                ${isDealer ? '<div class="dealer-badge" title="Git us">🃏 git us</div>' : ''}
                 <div class="player-name" onclick="editPlayerName('${player}')">
                     ${player}
                 </div>
@@ -381,6 +543,7 @@ function updateRoundEntry() {
         </td>
     `).join('');
     updateRemainingPoints();
+    markDealerInEntry();
 
     // Update player buttons for bonuses
     const playerButtons = game.players.map(p => `<button class="player-btn" onclick="selectBonusPlayer('handweis', '${p}');" data-player="${p}">${p}</button>`).join('');
@@ -473,10 +636,7 @@ function updateRoundsHistory() {
                     if (roundBonuses.length > 0) {
                         bonusText = roundBonuses.map(bonus => {
                             const icon = bonus.type === 'handweis' ? '👋' : '🏓';
-                            const value = bonus.value.replace('x2', '0');
-                            const numValue = parseInt(value);
-                            const displayValue = !isNaN(numValue) ? Math.ceil(numValue / 10) : bonus.value;
-                            return `${icon} ${displayValue}`;
+                            return `${icon} ${bonusPts(bonus)}`;
                         }).join(', ');
                     }
                     cellContent = bonusText;
@@ -488,7 +648,7 @@ function updateRoundsHistory() {
             if (submittedRounds.has(roundNum)) {
                 const round = game.rounds.find(r => r.roundNumber === roundNum);
                 const score = round && round[player] !== undefined ? round[player] : 0;
-                const roundedScore = Math.ceil(score / 10);
+                const roundedScore = roundPts(score);
 
                 let cellContent = '';
                 if (editScoreMode.has(roundNum)) {
@@ -602,15 +762,20 @@ function togglePlayersSection() {
 
     section.classList.toggle('hidden');
 }
-// Fill the one empty score field with the points that are left over
-function giveRestTo(playerIndex) {
-    const player = game.players[playerIndex];
+// Points the others have not taken (empty fields count as 0)
+function restFor(player) {
     let total = 0;
     for (const p of game.players) {
         if (p === player) continue;
         total += parseInt(document.getElementById(`score-${p}`).value) || 0;
     }
-    document.getElementById(`score-${player}`).value = Math.max(0, 157 - total);
+    return Math.max(0, 157 - total);
+}
+
+// Give a player all points the others have not taken
+function giveRestTo(playerIndex) {
+    const player = game.players[playerIndex];
+    document.getElementById(`score-${player}`).value = restFor(player);
     updateRemainingPoints();
 }
 
@@ -634,12 +799,30 @@ function updateRemainingPoints() {
     const remainingElement = document.getElementById('pointsRemaining');
     remainingElement.textContent = remaining;
 
-    // When everyone but one player is filled in, offer to give them the rest
+    // Match hint: one player has all 157, the others 0
+    const entered = {};
+    game.players.forEach(p => { entered[p] = parseInt(document.getElementById(`score-${p}`).value) || 0; });
+    const matchBy = matchPlayer(entered, game.players);
+    let matchHint = document.getElementById('matchHint');
+    if (!matchHint) {
+        matchHint = document.createElement('p');
+        matchHint.id = 'matchHint';
+        matchHint.className = 'match-hint';
+        remainingElement.closest('.points-remaining').after(matchHint);
+    }
+    matchHint.textContent = matchBy ? `🎉 Match vo ${matchBy}: 157 + 100 = 257 → ${roundPts(MATCH_POINTS)}` : '';
+    matchHint.classList.toggle('hidden', !matchBy);
+
+    // At any time: give one player whatever the others have not taken
     const restContainer = document.getElementById('restButton');
-    const emptyPlayers = game.players.filter(p => document.getElementById(`score-${p}`).value.trim() === '');
-    if (game.players.length > 1 && emptyPlayers.length === 1 && remaining >= 0) {
-        const idx = game.players.indexOf(emptyPlayers[0]);
-        restContainer.innerHTML = `<button class="rest-btn" onclick="giveRestTo(${idx})">${emptyPlayers[0]} kriegt de Rest (${remaining})</button>`;
+    if (game.players.length > 1) {
+        restContainer.innerHTML = `
+            <div class="rest-label">De Rest <span class="rest-amount">${Math.max(0, remaining)}</span> an:</div>
+            <div class="rest-buttons">
+                ${game.players.map((p, idx) => `
+                    <button class="rest-btn" onclick="giveRestTo(${idx})">${p}</button>
+                `).join('')}
+            </div>`;
     } else {
         restContainer.innerHTML = '';
     }
@@ -841,6 +1024,9 @@ function saveScoreColumn(roundNumber) {
         }
     });
 
+    const edited = game.rounds.find(r => r.roundNumber === roundNumber);
+    if (edited) applyMatchRule(edited, game.players);
+
     localStorage.removeItem(`score-edit-${roundNumber}`);
     recalculateScores();
     saveGame();
@@ -852,3 +1038,13 @@ function cancelScoreColumn(roundNumber) {
     localStorage.removeItem(`score-edit-${roundNumber}`);
     updateUI();
 }
+
+// ---------- Live-Spiel (shared across phones) ----------
+Live.init({
+    game: 'molotov',
+    keys: ['jassGame', 'jassSeating-molotov'],
+    onRemote: () => {
+        seating.reload();
+        loadGame();
+    }
+});

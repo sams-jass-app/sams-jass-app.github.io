@@ -20,7 +20,21 @@
     --muted: #93a098;
     --danger: #e05252;
     --danger-soft: rgba(224, 82, 82, 0.14);
+    --danger-text: #ff8a8a;
     --warn: #f0a43a;
+    --warn-press: #d98f28;
+    --warn-ink: #241503;
+
+    /* Mode colours – the same in every game:
+       blue = Aasäge (announcing), green = normal play, red = correcting */
+    --bet: #5b9cf0;
+    --bet-soft: rgba(91, 156, 240, 0.14);
+    --bet-text: #a9c9f7;
+    --bet-ink: #0a1628;
+    --fix: #e05252;
+    --fix-soft: rgba(224, 82, 82, 0.14);
+    --fix-line: rgba(224, 82, 82, 0.35);
+    --fix-text: #ff9a9a;
     --radius: 16px;
     --radius-sm: 10px;
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
@@ -93,6 +107,7 @@ header .back-button:hover {
 
 .seating-section,
 .scores-section,
+.stats-section,
 .entry-section,
 .history-section,
 .setup-section,
@@ -135,6 +150,7 @@ header .back-button:hover {
 }
 
 .scores-section h2,
+.stats-section h2,
 .entry-section h2,
 .history-section h2,
 .setup-section h2,
@@ -185,8 +201,6 @@ button:hover {
 .submit-btn,
 .submit-logging-btn,
 .players-input button,
-.save-btn,
-.edit-btn,
 .correct-btn {
     background: var(--accent);
     color: #0b1a12;
@@ -196,8 +210,6 @@ button:hover {
 .submit-btn:hover,
 .submit-logging-btn:hover,
 .players-input button:hover,
-.save-btn:hover,
-.edit-btn:hover,
 .correct-btn:hover {
     background: var(--accent-hover);
     box-shadow: none;
@@ -214,7 +226,7 @@ button:hover {
 .cancel-btn,
 .player-tag button {
     background: var(--danger-soft);
-    color: #ff9a9a;
+    color: var(--fix-text);
     border: 1px solid rgba(224, 82, 82, 0.3);
     box-shadow: none;
 }
@@ -336,13 +348,41 @@ input[type="number"]:focus {
     }
 }
 
-.rest-btn {
+.rest-label {
+    margin: -6px 0 6px;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.rest-buttons {
+    display: flex;
+    gap: 6px;
     width: 100%;
-    margin: -8px 0 16px;
-    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.rest-buttons .rest-btn {
+    flex: 1 1 0;
+    width: auto;
+    margin: 0;
+}
+
+.rest-btn {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 10px 12px;
     background: var(--accent-soft);
     color: var(--accent-text);
     border: 1px dashed var(--accent);
+    white-space: nowrap;
+}
+
+.rest-amount {
+    font-weight: 700;
+    color: var(--bet);
+    font-variant-numeric: tabular-nums;
 }
 
 .rest-btn:hover {
@@ -759,5 +799,685 @@ input[type="number"]:focus {
 
     .score-card .score-value {
         font-size: 1.9em;
+    }
+}
+
+
+/* ============================================
+   CORRECTION MODE (red) – same in every game
+   Korrigiere / Pünkt ändern / Rückgängig and
+   everything shown while a correction is open.
+   ============================================ */
+
+.edit-btn,
+.history-table .edit-btn,
+.figg-undo,
+#editValuesBtn {
+    background: var(--fix-soft);
+    color: var(--fix-text);
+    border: 1px solid var(--fix-line);
+    box-shadow: none;
+}
+
+.edit-btn:hover,
+.history-table .edit-btn:hover,
+.figg-undo:hover,
+#editValuesBtn:hover,
+#editValuesBtn.active {
+    background: var(--fix);
+    border-color: var(--fix);
+    color: #fff;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Save inside a correction: solid red, cancel: neutral */
+.save-btn,
+.history-table .save-btn {
+    background: var(--fix);
+    color: #fff;
+    border: 1px solid var(--fix);
+    box-shadow: none;
+}
+
+.save-btn:hover,
+.history-table .save-btn:hover {
+    background: #ea6464;
+    transform: none;
+}
+
+.save-btn + .cancel-btn,
+.history-table .cancel-btn {
+    background: var(--surface-3);
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+}
+
+.save-btn + .cancel-btn:hover,
+.history-table .cancel-btn:hover {
+    background: var(--surface-2);
+    color: var(--text);
+    transform: none;
+}
+
+/* Inputs while correcting */
+.edit-input,
+.edit-select,
+.edit-score-input,
+.edit-bonus-input,
+.history-table .edit-input,
+.history-table .edit-select,
+.games-table.edit-mode .score-input {
+    border: 1px solid var(--fix);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+}
+
+.edit-input:focus,
+.edit-select:focus,
+.edit-score-input:focus,
+.edit-bonus-input:focus,
+.history-table .edit-input:focus,
+.history-table .edit-select:focus,
+.games-table.edit-mode .score-input:focus,
+.games-table.edit-mode .score-input:hover {
+    outline: none;
+    border-color: var(--fix);
+    box-shadow: 0 0 0 3px var(--fix-soft);
+    transform: none;
+}
+
+/* Cells being corrected */
+.history-table td:has(.edit-input),
+.history-table td:has(.edit-select),
+.history-table td:has(.save-btn) {
+    background: var(--fix-soft);
+}
+
+/* The whole card shows you are correcting (like the Figg phases) */
+.history-section:has(.edit-input),
+.history-section:has(.edit-select),
+.games-table-section:has(.edit-mode) {
+    border-color: var(--fix);
+    border-top-width: 4px;
+    background: linear-gradient(180deg, var(--fix-soft), var(--surface) 140px);
+}
+
+.history-section:has(.edit-input) > h2,
+.history-section:has(.edit-select) > h2,
+.games-table-section:has(.edit-mode) > h2 {
+    color: var(--fix-text);
+}
+
+.edit-footer-row {
+    background: var(--surface);
+}
+
+/* ============================================
+   ORANGE (Wiis / Tischwiis / Geber) – dark ink
+   ============================================ */
+
+.tischweis-btn:hover,
+.bonus-btn.active.tischweis-btn,
+.tischweis-dropdown .points-buttons button,
+.handwiis-btn.active,
+.x2-toggle-btn.active {
+    color: var(--warn-ink);
+}
+
+.handweis-btn:hover,
+.bonus-btn.active,
+.logging-team-btn.active,
+.game-select-btn.active {
+    color: #0b1a12;
+}
+
+.bonus-btn.active.tischweis-btn {
+    color: var(--warn-ink);
+}
+
+/* ============================================
+   TEAM CARDS = SCORE CARDS (Schieber, Coiffeur)
+   ============================================ */
+
+.team-card,
+.target-score-card {
+    border: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    background: var(--surface);
+    text-align: center;
+    padding: 16px 14px 14px;
+}
+
+.team-card h2,
+.team-card .team-name-editable {
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+}
+
+.team-card .team-header {
+    display: flex;
+    justify-content: center;
+}
+
+.team-card .team-score,
+.target-score-card .target-score-value {
+    font-size: 2.2em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    background: transparent;
+    padding: 0;
+    margin: 4px 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.target-score-card h3 {
+    color: var(--muted);
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.team-card .team-difference,
+.team-card .team-max-score {
+    font-size: 0.82em;
+    font-style: normal;
+    text-align: center;
+    padding: 0;
+    color: var(--muted);
+}
+
+.team-card .team-difference span {
+    color: var(--warn);
+    font-weight: 700;
+}
+
+.team-card .team-max-score span {
+    color: var(--text);
+    font-style: normal;
+}
+
+/* Coiffeur: decided game */
+.team-card .team-score.winning,
+.team-card .team-score.losing {
+    background: transparent;
+    color: var(--text);
+}
+
+.team-card:has(.team-score.winning) {
+    border-color: rgba(79, 176, 124, 0.5);
+    background: linear-gradient(180deg, rgba(79, 176, 124, 0.12), var(--surface) 70%);
+}
+
+.team-card:has(.team-score.losing) {
+    border-color: var(--fix-line);
+}
+
+.team-card .team-max-score.losing,
+.team-card .team-max-score.losing span {
+    color: var(--danger-text);
+}
+
+/* ============================================
+   SMALL LAYOUT ALIGNMENTS
+   ============================================ */
+
+.games-table-section h2 {
+    align-self: stretch;
+    text-align: left;
+    font-size: 1.05em;
+}
+
+.submit-logging-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.02em;
+    border-radius: 12px;
+    color: #0b1a12;
+}
+
+.remaining-red {
+    color: var(--danger-text) !important;
+}
+
+/* ============================================
+   DEALER (Geber) – orange in every game
+   ============================================ */
+
+.seating-section.has-dealer {
+    border-color: rgba(240, 164, 58, 0.45);
+    background: linear-gradient(90deg, rgba(240, 164, 58, 0.14), var(--surface) 70%);
+}
+
+.seating-section.has-dealer .seat-label,
+.seating-section.has-dealer .seat-dealer {
+    color: var(--warn);
+}
+
+.score-card.is-dealer,
+.team-card.is-dealer {
+    position: relative;
+    border-color: var(--warn);
+    box-shadow: inset 0 0 0 1px var(--warn);
+}
+
+.dealer-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(240, 164, 58, 0.16);
+    color: var(--warn);
+    font-size: 0.78em;
+    font-weight: 700;
+    max-width: 55%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.team-card.is-dealer {
+    padding-top: 34px;
+}
+
+/* Room for the rank + "git us" badges above the name */
+.scores-grid .score-card {
+    padding-top: 42px;
+}
+
+/* Molotov entry field of the dealer */
+.entry-table th.is-dealer {
+    color: var(--warn);
+}
+
+.entry-table td.is-dealer input {
+    border-color: var(--warn);
+}
+
+@media (max-width: 768px) {
+    .entry-table td.is-dealer::before {
+        color: var(--warn);
+    }
+}
+
+/* Molotov match hint */
+.match-hint {
+    margin: -6px 0 14px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-weight: 700;
+    text-align: center;
+}
+
+/* ============================================
+   SCORE BANNER (sticky header, Molotov & Figg)
+   ============================================ */
+
+header h1 {
+    line-height: 34px;
+}
+
+/* Keep the back button on the title row when the banner is below it */
+header .back-button {
+    top: calc(max(16px, env(safe-area-inset-top)) + 17px);
+}
+
+.score-bar {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.score-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.score-bar:empty {
+    display: none;
+}
+
+.score-chip {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    white-space: nowrap;
+}
+
+.score-chip-rank {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7em;
+    font-weight: 700;
+    background: var(--surface-3);
+    color: var(--accent-text);
+}
+
+.score-chip.is-first .score-chip-rank {
+    background: var(--accent);
+    color: #0b1a12;
+}
+
+.score-chip-name {
+    font-weight: 700;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.score-chip-score {
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.score-chip.is-dealer {
+    border-color: var(--warn);
+    background: rgba(240, 164, 58, 0.14);
+}
+
+.score-chip.is-dealer .score-chip-name,
+.score-chip.is-dealer .score-chip-score {
+    color: var(--warn);
+}
+
+/* ============================================
+   FUN STATS (Molotov)
+   ============================================ */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--line-strong);
+    border-radius: 12px;
+}
+
+.stat-good { border-left-color: var(--accent); }
+.stat-warn { border-left-color: var(--warn); }
+.stat-bad  { border-left-color: var(--danger); }
+
+.stat-icon {
+    font-size: 1.6em;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.stat-body {
+    min-width: 0;
+}
+
+.stat-title {
+    font-size: 0.75em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.stat-who {
+    font-weight: 700;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.stat-text {
+    font-size: 0.85em;
+    color: var(--muted);
+}
+
+@media (max-width: 768px) {
+    .stats-section {
+        margin: 10px 10px 0;
+        padding: 16px;
+    }
+}
+
+/* ============================================
+   LIVE-SPIEL (Firebase sync)
+   ============================================ */
+
+.live-btn {
+    position: absolute;
+    right: 20px;
+    top: calc(max(16px, env(safe-area-inset-top)) + 17px);
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 0.9em;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--accent-text);
+    border: 1px solid var(--line);
+    cursor: pointer;
+}
+
+.live-btn:hover {
+    transform: translateY(-50%);
+    background: var(--surface-3);
+}
+
+.live-btn:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.98);
+}
+
+.live-btn.is-live {
+    color: var(--text);
+    border-color: rgba(79, 176, 124, 0.5);
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.live-btn.is-offline .live-dot {
+    background: var(--muted);
+    box-shadow: none;
+}
+
+.live-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.live-overlay.open {
+    display: flex;
+}
+
+.live-overlay.busy .live-sheet {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.live-sheet {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+@media (min-width: 769px) {
+    .live-overlay {
+        align-items: center;
+    }
+}
+
+.live-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.live-head h2 {
+    font-size: 1.1em;
+    font-weight: 700;
+}
+
+.live-close {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--line);
+}
+
+.live-sub,
+.live-hint {
+    color: var(--muted);
+    font-size: 0.9em;
+}
+
+.live-hint {
+    font-size: 0.8em;
+}
+
+.live-code {
+    text-align: center;
+    font-size: 2.4em;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px dashed var(--accent);
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.live-status {
+    text-align: center;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.live-status.ok { color: var(--accent-hover); }
+.live-status.off { color: var(--warn); }
+
+.live-full {
+    width: 100%;
+}
+
+.live-leave {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: var(--fix-text);
+    border: 1px solid var(--fix-line);
+}
+
+.live-or {
+    text-align: center;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+.live-join {
+    display: flex;
+    gap: 8px;
+}
+
+.live-join input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+.live-join button {
+    padding: 12px 18px;
+    background: var(--accent);
+    color: #0b1a12;
+    border: none;
+}
+
+.live-flash {
+    text-align: center;
+    color: var(--accent-hover);
+    font-weight: 600;
+    min-height: 1em;
+}
+
+.live-flash:empty {
+    display: none;
+}
+
+/* Home page join box */
+.home-live {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.home-live label {
+    font-weight: 600;
+    color: var(--muted);
+}
+
+@media (max-width: 768px) {
+    .live-btn {
+        right: 12px;
+        padding: 6px 10px;
     }
 }

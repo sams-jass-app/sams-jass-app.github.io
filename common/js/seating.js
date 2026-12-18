@@ -18,16 +18,20 @@ const Seating = (() => {
         })[c]);
     }
 
-    function create({ key, mount, getNames, setOrder, onChange }) {
+    function create({ key, mount, getNames, setOrder, onChange, onRender }) {
         const storageKey = `jassSeating-${key}`;
         const synced = typeof getNames === 'function';
         let state = { names: [], dealer: 0, dealerName: null };
         let editorOpen = false;
 
-        try {
-            const saved = JSON.parse(localStorage.getItem(storageKey));
-            if (saved) state = Object.assign(state, saved);
-        } catch (e) { /* ignore broken storage */ }
+        function load() {
+            state = { names: [], dealer: 0, dealerName: null };
+            try {
+                const saved = JSON.parse(localStorage.getItem(storageKey));
+                if (saved) state = Object.assign(state, saved);
+            } catch (e) { /* ignore broken storage */ }
+        }
+        load();
 
         function names() {
             return synced ? getNames() : state.names;
@@ -117,6 +121,7 @@ const Seating = (() => {
             if (!el) return;
             const list = names();
             const d = dealerIndex();
+            el.classList.toggle('has-dealer', list.length > 0);
 
             let bar;
             if (list.length === 0) {
@@ -127,7 +132,7 @@ const Seating = (() => {
             } else {
                 const next = list[(d + 1) % list.length];
                 bar = `<div class="seat-current">
-                    <span class="seat-label">🃏 Git</span>
+                    <span class="seat-label">🃏 Git us</span>
                     <span class="seat-dealer">${esc(list[d])}</span>
                     ${list.length > 1 ? `<span class="seat-next">nächst: ${esc(next)}</span>` : ''}
                 </div>
@@ -143,13 +148,13 @@ const Seating = (() => {
                     <li class="seat-row ${i === d ? 'is-dealer' : ''}">
                         <span class="seat-pos">${i + 1}</span>
                         <span class="seat-name">${esc(n)}</span>
-                        <button class="seat-chip ${i === d ? 'active' : ''}" onclick="${mount}Seating.setDealer(${i})">${i === d ? '🃏 git' : 'git'}</button>
+                        <button class="seat-chip ${i === d ? 'active' : ''}" onclick="${mount}Seating.setDealer(${i})">${i === d ? '🃏 git us' : 'git us'}</button>
                         <button class="seat-icon-btn" onclick="${mount}Seating.move(${i}, -1)" ${i === 0 ? 'disabled' : ''} aria-label="Uf">↑</button>
                         <button class="seat-icon-btn" onclick="${mount}Seating.move(${i}, 1)" ${i === list.length - 1 ? 'disabled' : ''} aria-label="Ab">↓</button>
                         ${synced ? '' : `<button class="seat-icon-btn seat-remove" onclick="${mount}Seating.removeName(${i})" aria-label="Entferne">✕</button>`}
                     </li>`).join('');
                 editor = `<div class="seat-editor">
-                    <p class="seat-help">Reihefolg wie mer sitzed, i de Richtig wo gää wird. Tipp uf <b>git</b> zum de Geber festlege.</p>
+                    <p class="seat-help">Reihefolg wie mer sitzed, i de Richtig wo gää wird. Tipp uf <b>git us</b> zum de Geber festlege.</p>
                     <ol class="seat-list">${rows}</ol>
                     ${synced ? '' : `<div class="seat-add">
                         <input type="text" id="${mount}-input" placeholder="Name" onkeydown="if(event.key==='Enter') ${mount}Seating.addName()">
@@ -162,12 +167,50 @@ const Seating = (() => {
                 ${bar}
                 <button class="seat-edit-btn ${editorOpen ? 'active' : ''}" onclick="${mount}Seating.toggleEditor()">${editorOpen ? 'Fertig' : '🪑 Sitzornig'}</button>
             </div>${editor}`;
+
+            markDealerTeam();
+            if (onRender) onRender();
+        }
+
+        // Team games: with 4 people the partners sit opposite, so seats
+        // 1 & 3 are Team 1 (0) and seats 2 & 4 are Team 2 (1).
+        function dealerTeam() {
+            if (synced || names().length !== 4) return null;
+            return dealerIndex() % 2;
+        }
+
+        // Team games (Schieber, Coiffeur): with 4 people the partners sit
+        // opposite, so seats 1 & 3 are Team 1 and seats 2 & 4 are Team 2.
+        function markDealerTeam() {
+            if (synced) return;
+            const cards = document.querySelectorAll('.teams-section .team-card');
+            if (cards.length !== 2) return;
+            const list = names();
+            const d = dealerIndex();
+            const team = dealerTeam();
+            cards.forEach((card, teamIdx) => {
+                card.classList.remove('is-dealer');
+                const old = card.querySelector('.dealer-badge');
+                if (old) old.remove();
+                if (team === teamIdx) {
+                    card.classList.add('is-dealer');
+                    card.insertAdjacentHTML('afterbegin',
+                        `<div class="dealer-badge" title="Git us">🃏 ${esc(list[d])} git us</div>`);
+                }
+            });
         }
 
         const api = {
             advance() { setDealer(dealerIndex() + 1); },
             back() { setDealer(dealerIndex() - 1); },
             setDealer,
+            dealerTeam,
+            // Re-read the saved order/dealer (e.g. after a Live update)
+            reload() {
+                load();
+                render();
+                if (onChange) onChange();
+            },
             dealerName() {
                 const list = names();
                 const d = dealerIndex();

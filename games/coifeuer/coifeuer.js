@@ -222,7 +222,16 @@ function submitLogging() {
 }
 
 // Sitzornig & Geber (own name list, Coiffeur has no player names)
-const seating = Seating.create({ key: 'coifeuer', mount: 'seatingBar' });
+const seating = Seating.create({ key: 'coifeuer', mount: 'seatingBar', onRender: updateScoreBar });
+
+// Score banner in the header (team ranking + dealer's team)
+function updateScoreBar() {
+    const s = window.seatingBarSeating;
+    ScoreBar.renderTeams(
+        [{ name: gameState.team1.name, score: gameState.team1.score }, { name: gameState.team2.name, score: gameState.team2.score }],
+        s ? s.dealerTeam() : null
+    );
+}
 document.addEventListener('DOMContentLoaded', () => seating.render());
 
 function updateTeam2ScoreFromTeam1() {
@@ -295,8 +304,8 @@ function renderGamesTable() {
         row.innerHTML = `
             <td class="drag-handle"><strong>${dragHandle}${displayText}</strong></td>
             <td>${multiplier}</td>
-            <td><input type="number" class="score-input" value="${team1Value}" ${readonlyAttr} placeholder="0" ${onchangeHandler}></td>
-            <td><input type="number" class="score-input" value="${team2Value}" ${readonlyAttr} placeholder="0" ${onchangeHandler2}></td>
+            <td><input type="number" inputmode="numeric" pattern="[0-9]*" class="score-input" value="${team1Value}" ${readonlyAttr} placeholder="0" ${onchangeHandler}></td>
+            <td><input type="number" inputmode="numeric" pattern="[0-9]*" class="score-input" value="${team2Value}" ${readonlyAttr} placeholder="0" ${onchangeHandler2}></td>
         `;
         tbody.appendChild(row);
     });
@@ -365,6 +374,8 @@ function updateTeamDisplay() {
 
     team1MaxEl.textContent = team1MaxScore;
     team2MaxEl.textContent = team2MaxScore;
+
+    updateScoreBar();
 
     // Reset classes
     team1ScoreEl.classList.remove('winning', 'losing');
@@ -537,3 +548,13 @@ function saveState() {
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', initializeGame);
+
+// ---------- Live-Spiel (shared across phones) ----------
+Live.init({
+    game: 'coifeuer',
+    keys: ['coifeurState', 'jassSeating-coifeuer'],
+    onRemote: () => {
+        seating.reload();
+        initializeGame();
+    }
+});
