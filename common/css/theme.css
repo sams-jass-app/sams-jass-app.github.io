@@ -4,38 +4,48 @@
    existing styles without changing the layout.
    ============================================ */
 
+/* Gipfel – snowy summits at night: slate stone, snow-white play colour,
+   starry sky with snow-capped peaks behind the header. */
 :root {
-    --bg: #0f1311;
-    --surface: #181d1a;
-    --surface-2: #212823;
-    --surface-3: #2a322d;
-    --line: rgba(255, 255, 255, 0.07);
-    --line-strong: rgba(255, 255, 255, 0.13);
-    --accent: #4fb07c;
-    --accent-hover: #5fc08c;
-    --accent-press: #43996b;
-    --accent-soft: rgba(79, 176, 124, 0.14);
-    --accent-text: #a8dcbc;
-    --text: #edf1ee;
-    --muted: #93a098;
-    --danger: #e05252;
-    --danger-soft: rgba(224, 82, 82, 0.14);
-    --danger-text: #ff8a8a;
-    --warn: #f0a43a;
-    --warn-press: #d98f28;
-    --warn-ink: #241503;
+    --bg: #0e1218;
+    --surface: #151b23;
+    --surface-2: #1b232d;
+    --surface-3: #242e3a;
+    --line: rgba(220, 232, 248, 0.08);
+    --line-strong: rgba(220, 232, 248, 0.16);
+    --accent: #f2f6fb;
+    --accent-hover: #ffffff;
+    --accent-press: #d6dee8;
+    --accent-soft: rgba(242, 246, 251, 0.10);
+    --accent-text: #dbe5f1;
+    --accent-ink: #0e1218;      /* text on snow-white buttons */
+    --title-accent: #8fb4ff;
+    --pos: #e6eef8;
+    --text: #eef3f8;
+    --muted: #93a1b3;
+    --danger: #e2615a;
+    --danger-soft: rgba(226, 97, 90, 0.15);
+    --danger-text: #f4a29c;
+    --warn: #f2a649;
+    --warn-press: #dc8f33;
+    --warn-ink: #2a1803;
 
     /* Mode colours – the same in every game:
-       blue = Aasäge (announcing), green = normal play, red = correcting */
-    --bet: #5b9cf0;
-    --bet-soft: rgba(91, 156, 240, 0.14);
-    --bet-text: #a9c9f7;
-    --bet-ink: #0a1628;
-    --fix: #e05252;
-    --fix-soft: rgba(224, 82, 82, 0.14);
-    --fix-line: rgba(224, 82, 82, 0.35);
-    --fix-text: #ff9a9a;
-    --radius: 16px;
+       blue = Aasäge (announcing), snow = normal play, red = correcting */
+    --bet: #5b8cf0;
+    --bet-soft: rgba(91, 140, 240, 0.16);
+    --bet-text: #aec6f7;
+    --bet-ink: #081430;
+    --fix: #e2615a;
+    --fix-soft: rgba(226, 97, 90, 0.15);
+    --fix-line: rgba(226, 97, 90, 0.4);
+    --fix-text: #f4a29c;
+
+    --card-bg: linear-gradient(180deg, #17202a, #141a22);
+    --header-bg: rgba(14, 18, 24, 0.6);
+    --mountains: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201200%20260%22%20preserveAspectRatio%3D%22xMidYMax%20slice%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230b1426%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231d3150%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%221200%22%20height%3D%22260%22%20fill%3D%22url%28%23s%29%22/%3E%3Ccircle%20cx%3D%22487%22%20cy%3D%2280%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.37%22/%3E%3Ccircle%20cx%3D%22970%22%20cy%3D%2285%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.33%22/%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2265%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.58%22/%3E%3Ccircle%20cx%3D%22392%22%20cy%3D%2265%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.72%22/%3E%3Ccircle%20cx%3D%22975%22%20cy%3D%2255%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.73%22/%3E%3Ccircle%20cx%3D%22474%22%20cy%3D%2286%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.73%22/%3E%3Ccircle%20cx%3D%221071%22%20cy%3D%2254%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.31%22/%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%2225%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.32%22/%3E%3Ccircle%20cx%3D%2263%22%20cy%3D%2239%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.60%22/%3E%3Ccircle%20cx%3D%22793%22%20cy%3D%2259%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.66%22/%3E%3Ccircle%20cx%3D%221181%22%20cy%3D%2261%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.74%22/%3E%3Ccircle%20cx%3D%22199%22%20cy%3D%229%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.55%22/%3E%3Ccircle%20cx%3D%22528%22%20cy%3D%2260%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.73%22/%3E%3Ccircle%20cx%3D%22862%22%20cy%3D%2269%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.59%22/%3E%3Ccircle%20cx%3D%221093%22%20cy%3D%2279%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.59%22/%3E%3Ccircle%20cx%3D%22689%22%20cy%3D%228%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.80%22/%3E%3Ccircle%20cx%3D%22334%22%20cy%3D%2246%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.75%22/%3E%3Ccircle%20cx%3D%221165%22%20cy%3D%2218%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%221174%22%20cy%3D%2239%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.36%22/%3E%3Ccircle%20cx%3D%22987%22%20cy%3D%2286%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.34%22/%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%2257%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.31%22/%3E%3Ccircle%20cx%3D%22874%22%20cy%3D%2258%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.32%22/%3E%3Ccircle%20cx%3D%2292%22%20cy%3D%2253%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.59%22/%3E%3Ccircle%20cx%3D%221128%22%20cy%3D%2240%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%2273%22%20cy%3D%2244%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.34%22/%3E%3Ccircle%20cx%3D%221096%22%20cy%3D%229%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.79%22/%3E%3Ccircle%20cx%3D%22597%22%20cy%3D%2283%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.38%22/%3E%3Ccircle%20cx%3D%2286%22%20cy%3D%2248%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.48%22/%3E%3Ccircle%20cx%3D%22283%22%20cy%3D%2253%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.53%22/%3E%3Ccircle%20cx%3D%221065%22%20cy%3D%2254%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.73%22/%3E%3Ccircle%20cx%3D%221145%22%20cy%3D%2218%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.79%22/%3E%3Ccircle%20cx%3D%221038%22%20cy%3D%2239%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.62%22/%3E%3Ccircle%20cx%3D%22486%22%20cy%3D%2243%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.79%22/%3E%3Ccircle%20cx%3D%221067%22%20cy%3D%2243%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.47%22/%3E%3Ccircle%20cx%3D%22850%22%20cy%3D%2279%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.31%22/%3E%3Ccircle%20cx%3D%22272%22%20cy%3D%2212%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.61%22/%3E%3Ccircle%20cx%3D%22954%22%20cy%3D%2250%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.76%22/%3E%3Ccircle%20cx%3D%22571%22%20cy%3D%2267%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.59%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2252%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.61%22/%3E%3Ccircle%20cx%3D%22611%22%20cy%3D%2280%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.46%22/%3E%3Ccircle%20cx%3D%22745%22%20cy%3D%2228%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.68%22/%3E%3Ccircle%20cx%3D%22540%22%20cy%3D%2243%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2255%22%20cy%3D%2277%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%20opacity%3D%220.67%22/%3E%3Ccircle%20cx%3D%22634%22%20cy%3D%2269%22%20r%3D%220.8%22%20fill%3D%22%23fff%22%20opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%22551%22%20cy%3D%2235%22%20r%3D%221.0%22%20fill%3D%22%23fff%22%20opacity%3D%220.39%22/%3E%0A%3Cpath%20d%3D%22M0%20260%20L0%20150%20L90%2095%20L160%20125%20L250%2040%20L330%20110%20L410%2075%20L520%20140%20L600%2045%20L690%20115%20L760%2085%20L860%20150%20L950%2052%20L1040%20118%20L1120%2080%20L1200%20110%20L1200%20260%20Z%22%20fill%3D%22%23243650%22/%3E%3Cg%20fill%3D%22%23e9f0fa%22%3E%3Cpath%20d%3D%22M250%2040%20L289%2074%20L272%2069%20L260%2078%20L248%2070%20L235%2079%20L223%2071%20L214%2074%20Z%22/%3E%3Cpath%20d%3D%22M410%2075%20L468%20109%20L438%20104%20L416%20113%20L393%20105%20L370%20114%20L349%20106%20L332%20109%20Z%22/%3E%3Cpath%20d%3D%22M600%2045%20L644%2079%20L628%2074%20L616%2083%20L604%2075%20L592%2084%20L580%2076%20L571%2079%20Z%22/%3E%3Cpath%20d%3D%22M950%2052%20L996%2086%20L979%2081%20L967%2090%20L954%2082%20L941%2091%20L928%2083%20L919%2086%20Z%22/%3E%3C/g%3E%0A%3Cpath%20d%3D%22M0%20260%20L0%20190%20L120%20140%20L200%20170%20L300%20105%20L380%20160%20L470%20130%20L560%20180%20L660%20112%20L740%20165%20L830%20138%20L930%20185%20L1020%20128%20L1110%20170%20L1200%20145%20L1200%20260%20Z%22%20fill%3D%22%2318243a%22/%3E%3Cg%20fill%3D%22%23ffffff%22%3E%3Cpath%20d%3D%22M300%20105%20L338%20131%20L321%20126%20L308%20135%20L295%20127%20L282%20136%20L269%20128%20L260%20131%20Z%22/%3E%3Cpath%20d%3D%22M660%20112%20L699%20138%20L682%20133%20L670%20142%20L657%20134%20L643%20143%20L631%20135%20L622%20138%20Z%22/%3E%3Cpath%20d%3D%22M1020%20128%20L1076%20154%20L1054%20149%20L1039%20158%20L1022%20150%20L1006%20159%20L991%20151%20L979%20154%20Z%22/%3E%3C/g%3E%0A%3C/svg%3E");
+
+    --radius: 18px;
     --radius-sm: 10px;
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
 }
@@ -72,7 +82,7 @@ header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(15, 19, 17, 0.82);
+    background: var(--header-bg);
     -webkit-backdrop-filter: saturate(160%) blur(14px);
     backdrop-filter: saturate(160%) blur(14px);
     border-bottom: 1px solid var(--line);
@@ -203,7 +213,7 @@ button:hover {
 .players-input button,
 .correct-btn {
     background: var(--accent);
-    color: #0b1a12;
+    color: var(--accent-ink);
     box-shadow: none;
 }
 
@@ -259,7 +269,7 @@ button:hover {
 .logging-team-btn.active {
     background: var(--accent);
     border-color: var(--accent);
-    color: #0b1a12;
+    color: var(--accent-ink);
 }
 
 /* ---------- Inputs ---------- */
@@ -386,7 +396,7 @@ input[type="number"]:focus {
 }
 
 .rest-btn:hover {
-    background: rgba(79, 176, 124, 0.24);
+    background: color-mix(in srgb, var(--accent) 24%, transparent);
 }
 
 /* ---------- Score cards ---------- */
@@ -412,8 +422,8 @@ input[type="number"]:focus {
 
 .scores-grid:not(.fixed-order) .score-card:first-child,
 .score-card.is-leader {
-    border-color: rgba(79, 176, 124, 0.5);
-    background: linear-gradient(180deg, rgba(79, 176, 124, 0.12), var(--surface-2) 70%);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 12%, transparent), var(--surface-2) 70%);
 }
 
 .rank-badge {
@@ -430,7 +440,7 @@ input[type="number"]:focus {
 .scores-grid:not(.fixed-order) .score-card:first-child .rank-badge,
 .score-card.is-leader .rank-badge {
     background: var(--accent);
-    color: #0b1a12;
+    color: var(--accent-ink);
 }
 
 .score-card .player-name {
@@ -612,7 +622,7 @@ input[type="number"]:focus {
 
 .seat-edit-btn.active {
     background: var(--accent);
-    color: #0b1a12;
+    color: var(--accent-ink);
     border-color: var(--accent);
 }
 
@@ -646,7 +656,7 @@ input[type="number"]:focus {
 }
 
 .seat-row.is-dealer {
-    border-color: rgba(79, 176, 124, 0.5);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
 }
 
 .seat-pos {
@@ -682,7 +692,7 @@ input[type="number"]:focus {
 
 .seat-chip.active {
     background: var(--accent);
-    color: #0b1a12;
+    color: var(--accent-ink);
     border-color: var(--accent);
 }
 
@@ -705,7 +715,7 @@ input[type="number"]:focus {
 .seat-add button {
     padding: 10px 14px;
     background: var(--accent);
-    color: #0b1a12;
+    color: var(--accent-ink);
 }
 
 /* ---------- Home page ---------- */
@@ -761,7 +771,7 @@ input[type="number"]:focus {
 
 .game-button:hover {
     background: var(--surface-2);
-    border-color: rgba(79, 176, 124, 0.5);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
     box-shadow: none;
     transform: none;
 }
@@ -930,7 +940,7 @@ input[type="number"]:focus {
 .bonus-btn.active,
 .logging-team-btn.active,
 .game-select-btn.active {
-    color: #0b1a12;
+    color: var(--accent-ink);
 }
 
 .bonus-btn.active.tischweis-btn {
@@ -1010,8 +1020,8 @@ input[type="number"]:focus {
 }
 
 .team-card:has(.team-score.winning) {
-    border-color: rgba(79, 176, 124, 0.5);
-    background: linear-gradient(180deg, rgba(79, 176, 124, 0.12), var(--surface) 70%);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 12%, transparent), var(--surface) 70%);
 }
 
 .team-card:has(.team-score.losing) {
@@ -1038,7 +1048,7 @@ input[type="number"]:focus {
     padding: 14px;
     font-size: 1.02em;
     border-radius: 12px;
-    color: #0b1a12;
+    color: var(--accent-ink);
 }
 
 .remaining-red {
@@ -1051,7 +1061,7 @@ input[type="number"]:focus {
 
 .seating-section.has-dealer {
     border-color: rgba(240, 164, 58, 0.45);
-    background: linear-gradient(90deg, rgba(240, 164, 58, 0.14), var(--surface) 70%);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--warn) 14%, transparent), transparent 70%), var(--card-bg);
 }
 
 .seating-section.has-dealer .seat-label,
@@ -1176,7 +1186,7 @@ header .back-button {
 
 .score-chip.is-first .score-chip-rank {
     background: var(--accent);
-    color: #0b1a12;
+    color: var(--accent-ink);
 }
 
 .score-chip-name {
@@ -1297,7 +1307,7 @@ header .back-button {
 
 .live-btn.is-live {
     color: var(--text);
-    border-color: rgba(79, 176, 124, 0.5);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
     letter-spacing: 0.06em;
     font-variant-numeric: tabular-nums;
 }
@@ -1446,7 +1456,7 @@ header .back-button {
 .live-join button {
     padding: 12px 18px;
     background: var(--accent);
-    color: #0b1a12;
+    color: var(--accent-ink);
     border: none;
 }
 
@@ -1543,7 +1553,7 @@ header h1 {
 
 .spectator-btn.active {
     background: var(--accent);
-    color: #0b1a12;
+    color: var(--accent-ink);
     border-color: var(--accent);
 }
 
@@ -1763,3 +1773,39 @@ body.spectator .games-table .score-input {
         font-size: 1.05em;
     }
 }
+
+
+/* ============================================
+   GIPFEL – mountain backdrop and stone cards
+   ============================================ */
+
+body {
+    background: var(--mountains) top center / 100% 260px no-repeat, var(--bg);
+}
+
+@media (min-width: 900px) {
+    body { background-size: 1400px 300px, auto; }
+}
+
+header { border-bottom-color: var(--line-strong); }
+
+.home-container { justify-content: flex-start; padding-top: 210px; }
+.home-title { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
+.home-title span { color: var(--title-accent); }
+.game-button { background: var(--card-bg); border-color: var(--line-strong); }
+.game-button::after { color: var(--title-accent); }
+
+.seating-section, .scores-section, .stats-section, .entry-section, .history-section,
+.setup-section, .settings-section, .logging-section, .games-table-section,
+.target-score-card, .team-card {
+    background: var(--card-bg);
+}
+
+.entry-section.phase-bet, .entry-section.phase-made {
+    background: linear-gradient(180deg, var(--phase-soft), transparent 140px), var(--card-bg);
+}
+.entry-section.phase-made { --phase-ink: var(--accent-ink); --phase-text: var(--accent); }
+
+.figg-pos { color: var(--pos); }
+.figg-neg { color: var(--danger-text); }
+.stat-good { border-left-color: var(--accent); }

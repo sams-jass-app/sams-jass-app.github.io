@@ -37,7 +37,7 @@
 }
 
 .team-name-editable:hover {
-    background-color: rgba(74, 157, 111, 0.2);
+    background-color: color-mix(in srgb, var(--accent) 20%, transparent);
     transform: scale(1.05);
 }
 
@@ -160,7 +160,7 @@
 .logging-input:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 5px rgba(74, 157, 111, 0.3);
+    box-shadow: 0 0 5px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .submit-logging-btn {
@@ -204,8 +204,8 @@
 }
 
 .team-score.winning {
-    background: #2ecc71;
-    color: #ffffff;
+    background: var(--accent);
+    color: var(--accent-ink);
 }
 
 .team-score.losing {
@@ -299,7 +299,7 @@
 }
 
 .games-table tbody tr:hover {
-    background-color: rgba(74, 157, 111, 0.1);
+    background-color: var(--accent-soft);
 }
 
 .games-table td {
@@ -357,7 +357,7 @@
 
 .draggable-row.dragging {
     opacity: 0.5;
-    background-color: rgba(74, 157, 111, 0.2);
+    background-color: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .jass-icon {
@@ -394,7 +394,7 @@
     border: 2px solid var(--accent);
     border-radius: 5px;
     background-color: #333;
-    box-shadow: 0 0 8px rgba(74, 157, 111, 0.4);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 40%, transparent);
     padding: 6px;
     color: #fff;
 }
@@ -414,13 +414,13 @@
 .edit-mode .score-input:hover {
     border-color: var(--accent-press);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .edit-mode .score-input:focus {
     outline: none;
     border-color: var(--accent-press);
-    box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 /* Edit input styles matching molotov */
@@ -439,7 +439,7 @@
 .edit-input:focus {
     outline: none;
     border-color: var(--accent-press);
-    box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .edit-footer-row {
@@ -476,12 +476,12 @@
 }
 
 .save-btn {
-    background: #2ecc71;
+    background: var(--fix);
     color: #ffffff;
 }
 
 .save-btn:hover {
-    background: #27ae60;
+    background: var(--fix);
 }
 
 .cancel-btn {
@@ -627,12 +627,13 @@
 }
 
 .reorder-btn.active {
-    background: #2ecc71;
-    box-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: none;
 }
 
 .reorder-enabled {
-    background-color: rgba(74, 157, 111, 0.1) !important;
+    background-color: color-mix(in srgb, var(--accent) 10%, transparent) !important;
 }
 
 /* Mobile Responsive */

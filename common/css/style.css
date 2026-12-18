@@ -94,7 +94,7 @@ header h1 {
 .players-input input:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 /* Remove number input spinners */
@@ -126,7 +126,7 @@ button {
 .players-input button:hover {
     background: var(--accent-press);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(74, 157, 111, 0.3);
+    box-shadow: 0 5px 15px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .reset-btn {
@@ -234,7 +234,7 @@ button {
 
 .score-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(74, 157, 111, 0.2);
+    box-shadow: 0 10px 25px color-mix(in srgb, var(--accent) 20%, transparent);
     border-color: var(--accent-hover);
 }
 
@@ -250,7 +250,7 @@ button {
 }
 
 .score-card .player-name:hover {
-    background: rgba(74, 157, 111, 0.2);
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .score-card .score-value {
@@ -367,7 +367,7 @@ button {
 .handweis-btn:hover {
     background: var(--accent);
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .tischweis-btn {
@@ -502,7 +502,7 @@ button {
 .handweis-dropdown .points-buttons button:hover {
     background: var(--accent-press);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .tischweis-dropdown .points-buttons button {
@@ -559,7 +559,7 @@ button {
     outline: none;
     border-color: var(--accent);
     background: var(--surface);
-    box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 /* Mobile card layout for entry table */
@@ -619,7 +619,7 @@ button {
 
 .submit-btn:hover {
     background: var(--accent-press);
-    box-shadow: 0 5px 15px rgba(74, 157, 111, 0.3);
+    box-shadow: 0 5px 15px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .submit-btn:active {
@@ -725,7 +725,7 @@ button {
 .correct-btn:hover {
     background: var(--accent-press);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .correct-btn:active {
@@ -747,7 +747,7 @@ button {
 .edit-score-input:focus {
     outline: none;
     border-color: var(--accent-press);
-    box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .edit-bonus-input {
@@ -765,7 +765,7 @@ button {
 .edit-bonus-input:focus {
     outline: none;
     border-color: var(--accent-press);
-    box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .save-btn {
@@ -785,7 +785,7 @@ button {
 .save-btn:hover {
     background: var(--accent-press);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .cancel-btn {
@@ -841,7 +841,7 @@ button {
 .edit-btn:hover {
     background: var(--accent-press);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(74, 157, 111, 0.3);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .edit-btn:active {
@@ -863,7 +863,7 @@ button {
 .edit-input:focus {
     outline: none;
     border-color: var(--accent-press);
-    box-shadow: 0 0 8px rgba(74, 157, 111, 0.2);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .edit-footer-row {
