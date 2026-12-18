@@ -19,7 +19,7 @@
     justify-content: center;
     border-radius: 50%;
     background: var(--surface);
-    color: #888;
+    color: var(--muted);
     font-weight: bold;
     border: 2px solid var(--line-strong);
 }
@@ -61,7 +61,7 @@
 .figg-hint {
     font-weight: normal;
     font-size: 0.8em;
-    color: #aaa;
+    color: var(--muted);
 }
 
 .figg-hint strong {
@@ -101,7 +101,7 @@
 .figg-value-btn:disabled {
     opacity: 0.3;
     cursor: not-allowed;
-    border-color: #666;
+    border-color: var(--muted);
 }
 
 .figg-actions {
@@ -124,7 +124,7 @@
 .figg-wins {
     margin-top: 8px;
     font-size: 0.9em;
-    color: #c8e6c9;
+    color: var(--muted);
 }
 
 /* History table */
@@ -186,22 +186,22 @@
 
 .figg-cell-detail {
     font-size: 0.75em;
-    color: #aaa;
+    color: var(--muted);
 }
 
 .figg-pos {
-    color: #7fd99a;
+    color: var(--accent-hover);
     font-weight: bold;
 }
 
 .figg-neg {
-    color: #e57373;
+    color: var(--danger-text);
     font-weight: bold;
 }
 
 .figg-legend {
     font-size: 0.8em;
-    color: #888;
+    color: var(--muted);
     text-align: right;
     margin: 6px 0 10px;
 }
@@ -231,7 +231,7 @@
 
 .empty-message {
     text-align: center;
-    color: #666;
+    color: var(--muted);
     padding: 20px;
     font-style: italic;
 }
@@ -380,23 +380,7 @@
     font-size: 1.1em;
 }
 
-/* Score card of the dealer */
-.score-card.is-dealer {
-    border-color: var(--warn);
-    box-shadow: inset 0 0 0 1px var(--warn);
-}
-
-.dealer-badge {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(240, 164, 58, 0.16);
-    color: var(--warn);
-    font-size: 0.78em;
-    font-weight: 700;
-}
+/* Dealer score card & badge: see theme.css (shared by all games) */
 
 @media (max-width: 768px) {
     .figg-value-btn,
@@ -408,14 +392,16 @@
 /* ---------- Phase colours: Aasäge (blue) vs. Gmacht (green) ---------- */
 
 .entry-section.phase-bet {
-    --phase: #5b9cf0;
-    --phase-soft: rgba(91, 156, 240, 0.14);
-    --phase-ink: #0a1628;
+    --phase: var(--bet);
+    --phase-soft: var(--bet-soft);
+    --phase-text: var(--bet-text);
+    --phase-ink: var(--bet-ink);
 }
 
 .entry-section.phase-made {
     --phase: var(--accent);
     --phase-soft: var(--accent-soft);
+    --phase-text: var(--accent-text);
     --phase-ink: #0b1a12;
 }
 
@@ -522,5 +508,36 @@
 
 .phase-bet .figg-hint strong,
 .phase-made .figg-hint strong {
-    color: #5b9cf0; /* the bet always shows in the betting colour */
+    color: var(--bet); /* the bet always shows in the betting colour */
 }
+
+/* Everything in the entry card follows the phase colour */
+.phase-bet .figg-player-label,
+.phase-made .figg-player-label,
+.phase-bet .figg-player-name,
+.phase-made .figg-player-name {
+    color: var(--phase);
+}
+
+.phase-bet .figg-seq-item.done,
+.phase-made .figg-seq-item.done {
+    background: var(--phase);
+    border-color: var(--phase);
+    color: var(--phase-ink);
+}
+
+.phase-bet .figg-value-btn:focus-visible,
+.phase-made .figg-value-btn:focus-visible {
+    outline: 2px solid var(--phase);
+    outline-offset: 2px;
+}
+
+.phase-bet .remaining-blue {
+    color: var(--bet) !important;
+}
+
+.phase-made .remaining-blue {
+    color: var(--text) !important;
+}
+
+/* "Aasäge ändere" and "Rückgängig" are corrections: red (see theme.css) */

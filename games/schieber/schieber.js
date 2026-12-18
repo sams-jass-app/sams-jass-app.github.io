@@ -149,7 +149,16 @@ function addRound() {
 }
 
 // Sitzornig & Geber (own name list, Schieber has no player names)
-const seating = Seating.create({ key: 'schieber', mount: 'seatingBar' });
+const seating = Seating.create({ key: 'schieber', mount: 'seatingBar', onRender: updateScoreBar });
+
+// Score banner in the header (team ranking + dealer's team)
+function updateScoreBar() {
+    const s = window.seatingBarSeating;
+    ScoreBar.renderTeams(
+        [{ name: game.team1.name, score: game.team1.score }, { name: game.team2.name, score: game.team2.score }],
+        s ? s.dealerTeam() : null
+    );
+}
 document.addEventListener('DOMContentLoaded', () => seating.render());
 
 // Calculate Team 2 score automatically
@@ -559,11 +568,11 @@ function renderHistoryTable() {
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                     <div style="display: flex; gap: 5px; align-items: center;">
                         <label style="font-size: 0.8em; width: 40px;">Wiis:</label>
-                        <input type="number" id="wiis1-${round.roundNumber}" class="edit-input" value="${team1WiisTotal}" min="0" style="flex: 1;">
+                        <input type="number" inputmode="numeric" pattern="[0-9]*" id="wiis1-${round.roundNumber}" class="edit-input" value="${team1WiisTotal}" min="0" style="flex: 1;">
                     </div>
                     <div style="display: flex; gap: 5px; align-items: center;">
                         <label style="font-size: 0.8em; width: 40px;">Score:</label>
-                        <input type="number" id="team1-${round.roundNumber}" class="edit-input" value="${round.team1Score}" oninput="updateTeam2InEdit(${round.roundNumber})" style="flex: 1;">
+                        <input type="number" inputmode="numeric" pattern="[0-9]*" id="team1-${round.roundNumber}" class="edit-input" value="${round.team1Score}" oninput="updateTeam2InEdit(${round.roundNumber})" style="flex: 1;">
                     </div>
                 </div>
             `;
@@ -586,7 +595,7 @@ function renderHistoryTable() {
     const currentTeam1WiisTotal = currentTeam1Wiis.reduce((sum, w) => sum + w.finalValue, 0);
     let currentTeam1Content = '';
     if (isEditingCurrent) {
-        currentTeam1Content = `<input type="number" id="current-wiis1" class="edit-input" value="${currentTeam1WiisTotal}" min="0">`;
+        currentTeam1Content = `<input type="number" inputmode="numeric" pattern="[0-9]*" id="current-wiis1" class="edit-input" value="${currentTeam1WiisTotal}" min="0">`;
     } else if (currentTeam1WiisTotal > 0) {
         currentTeam1Content = `<div class="team-cell"><div class="wiis-value">${currentTeam1WiisTotal}</div></div>`;
     }
@@ -611,11 +620,11 @@ function renderHistoryTable() {
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                     <div style="display: flex; gap: 5px; align-items: center;">
                         <label style="font-size: 0.8em; width: 40px;">Wiis:</label>
-                        <input type="number" id="wiis2-${round.roundNumber}" class="edit-input" value="${team2WiisTotal}" min="0" style="flex: 1;">
+                        <input type="number" inputmode="numeric" pattern="[0-9]*" id="wiis2-${round.roundNumber}" class="edit-input" value="${team2WiisTotal}" min="0" style="flex: 1;">
                     </div>
                     <div style="display: flex; gap: 5px; align-items: center;">
                         <label style="font-size: 0.8em; width: 40px;">Score:</label>
-                        <input type="number" id="team2-${round.roundNumber}" class="edit-input" value="${round.team2Score}" oninput="updateTeam1InEdit(${round.roundNumber})" style="flex: 1;">
+                        <input type="number" inputmode="numeric" pattern="[0-9]*" id="team2-${round.roundNumber}" class="edit-input" value="${round.team2Score}" oninput="updateTeam1InEdit(${round.roundNumber})" style="flex: 1;">
                     </div>
                 </div>
             `;
@@ -638,7 +647,7 @@ function renderHistoryTable() {
     const currentTeam2WiisTotal = currentTeam2Wiis.reduce((sum, w) => sum + w.finalValue, 0);
     let currentTeam2Content = '';
     if (isEditingCurrent) {
-        currentTeam2Content = `<input type="number" id="current-wiis2" class="edit-input" value="${currentTeam2WiisTotal}" min="0">`;
+        currentTeam2Content = `<input type="number" inputmode="numeric" pattern="[0-9]*" id="current-wiis2" class="edit-input" value="${currentTeam2WiisTotal}" min="0">`;
     } else if (currentTeam2WiisTotal > 0) {
         currentTeam2Content = `<div class="team-cell"><div class="wiis-value">${currentTeam2WiisTotal}</div></div>`;
     }
@@ -897,6 +906,8 @@ function updateUI() {
     if (targetScoreValueEl) targetScoreValueEl.textContent = game.targetPoints;
     if (team1DiffEl) team1DiffEl.textContent = diff1;
     if (team2DiffEl) team2DiffEl.textContent = diff2;
+
+    updateScoreBar();
 
     // Update target points input in settings
     const targetInput = document.getElementById('targetPoints');

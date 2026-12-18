@@ -209,7 +209,7 @@
 }
 
 .team-score.losing {
-    background: #e74c3c;
+    background: var(--danger-text);
     color: #ffffff;
 }
 
@@ -227,11 +227,11 @@
 }
 
 .team-max-score.losing {
-    color: #e74c3c;
+    color: var(--danger-text);
 }
 
 .team-max-score.losing span {
-    color: #e74c3c;
+    color: var(--danger-text);
 }
 
 .games-table-section {
@@ -485,7 +485,7 @@
 }
 
 .cancel-btn {
-    background: #e74c3c;
+    background: var(--danger-text);
     color: var(--text);
 }
 

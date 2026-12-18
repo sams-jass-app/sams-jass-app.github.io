@@ -314,18 +314,29 @@ function updateScoresDisplay() {
     const grid = document.getElementById('scoresGrid');
     if (game.players.length === 0) {
         grid.innerHTML = '<p class="empty-message">Füeg Spieler i de Istellige hinzue zum ihri pünkt z gseh.</p>';
+        ScoreBar.render([]);
         return;
     }
 
-    // Cards stay in seating order; the badge shows the rank (highest points = 1)
+    // Cards are sorted by ranking (highest points = 1); the entry rows below
+    // stay in seating order.
     const items = game.players.map(p => ({ p, total: totalFor(p.id) }));
     items.forEach(item => {
         item.rank = 1 + items.filter(o => o.total > item.total).length;
     });
 
+    items.sort((a, b) => a.rank - b.rank);
+
     const last = game.rounds[game.rounds.length - 1];
     const dealer = seating.dealerName();
     grid.classList.add('fixed-order');
+
+    ScoreBar.render(items.map(({ p, total, rank }) => ({
+        name: p.name,
+        score: total,
+        rank,
+        dealer: p.name === dealer
+    })));
 
     grid.innerHTML = items.map(({ p, total, rank }) => {
         const lastPts = last ? roundPoints(last.bets[p.id], last.made[p.id]) : null;
@@ -333,7 +344,7 @@ function updateScoresDisplay() {
         return `
             <div class="score-card${rank === 1 && game.rounds.length > 0 ? ' is-leader' : ''}${p.name === dealer ? ' is-dealer' : ''}">
                 <div class="rank-badge">${rank}</div>
-                ${p.name === dealer ? '<div class="dealer-badge" title="Git">🃏 git</div>' : ''}
+                ${p.name === dealer ? '<div class="dealer-badge" title="Git us">🃏 git us</div>' : ''}
                 <div class="player-name" onclick="editPlayerName(${p.id})">${escapeHtml(p.name)}</div>
                 <div class="score-value">${total}</div>
                 <div class="last-round-score">${lastText}</div>
@@ -400,7 +411,7 @@ function updateRoundEntry() {
         return `
             <div class="figg-player-row${p.name === dealer ? ' is-dealer' : ''}">
                 <div class="figg-player-label">
-                    <span class="figg-player-name">${p.name === dealer ? '<span class="figg-dealer-mark" title="Git">🃏</span>' : ''}${escapeHtml(p.name)}</span>
+                    <span class="figg-player-name">${p.name === dealer ? '<span class="figg-dealer-mark" title="Git us">🃏</span>' : ''}${escapeHtml(p.name)}</span>
                     ${info}
                     <span class="figg-row-score">${totalFor(p.id)}</span>
                 </div>

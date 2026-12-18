@@ -94,7 +94,7 @@
 
 .team-difference {
     font-size: 0.9em;
-    color: #ff9800;
+    color: var(--warn);
     margin: 8px 0;
     font-weight: bold;
 }
@@ -218,14 +218,14 @@
 }
 
 .handwiis-btn.active {
-    background: #ff9800;
-    border-color: #ff9800;
+    background: var(--warn);
+    border-color: var(--warn);
     color: #ffffff;
 }
 
 .handwiis-display {
     font-size: 0.85em;
-    color: #ff9800;
+    color: var(--warn);
     margin-top: 8px;
     font-weight: bold;
 }
@@ -382,7 +382,7 @@
 
 .wiis-value {
     font-size: 0.85em;
-    color: #ff9800;
+    color: var(--warn);
     font-weight: bold;
     line-height: 1;
 }
@@ -882,7 +882,7 @@
     text-align: center;
     margin-bottom: 15px;
     font-size: 1.3em;
-    color: #ff9800;
+    color: var(--warn);
     font-weight: bold;
 }
 
@@ -959,10 +959,10 @@
 }
 
 .x2-toggle-btn.active {
-    background: #ff9800;
-    border-color: #ff9800;
+    background: var(--warn);
+    border-color: var(--warn);
     color: #000;
-    box-shadow: 0 0 12px rgba(255, 152, 0, 0.6);
+    box-shadow: 0 0 12px rgba(240, 164, 58, 0.6);
 }
 
 .handwiis-value-buttons {
