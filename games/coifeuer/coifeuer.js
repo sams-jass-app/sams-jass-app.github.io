@@ -548,3 +548,13 @@ function saveState() {
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', initializeGame);
+
+// ---------- Live-Spiel (shared across phones) ----------
+Live.init({
+    game: 'coifeuer',
+    keys: ['coifeurState', 'jassSeating-coifeuer'],
+    onRemote: () => {
+        seating.reload();
+        initializeGame();
+    }
+});

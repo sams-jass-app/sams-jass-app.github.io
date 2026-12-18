@@ -1038,3 +1038,13 @@ function cancelScoreColumn(roundNumber) {
     localStorage.removeItem(`score-edit-${roundNumber}`);
     updateUI();
 }
+
+// ---------- Live-Spiel (shared across phones) ----------
+Live.init({
+    game: 'molotov',
+    keys: ['jassGame', 'jassSeating-molotov'],
+    onRemote: () => {
+        seating.reload();
+        loadGame();
+    }
+});

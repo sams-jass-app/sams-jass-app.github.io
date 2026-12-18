@@ -24,10 +24,14 @@ const Seating = (() => {
         let state = { names: [], dealer: 0, dealerName: null };
         let editorOpen = false;
 
-        try {
-            const saved = JSON.parse(localStorage.getItem(storageKey));
-            if (saved) state = Object.assign(state, saved);
-        } catch (e) { /* ignore broken storage */ }
+        function load() {
+            state = { names: [], dealer: 0, dealerName: null };
+            try {
+                const saved = JSON.parse(localStorage.getItem(storageKey));
+                if (saved) state = Object.assign(state, saved);
+            } catch (e) { /* ignore broken storage */ }
+        }
+        load();
 
         function names() {
             return synced ? getNames() : state.names;
@@ -201,6 +205,12 @@ const Seating = (() => {
             back() { setDealer(dealerIndex() - 1); },
             setDealer,
             dealerTeam,
+            // Re-read the saved order/dealer (e.g. after a Live update)
+            reload() {
+                load();
+                render();
+                if (onChange) onChange();
+            },
             dealerName() {
                 const list = names();
                 const d = dealerIndex();

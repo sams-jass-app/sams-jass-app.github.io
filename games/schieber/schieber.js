@@ -965,3 +965,13 @@ function selectGameType(gameType) {
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', loadGame);
+
+// ---------- Live-Spiel (shared across phones) ----------
+Live.init({
+    game: 'schieber',
+    keys: ['schiebierGame', 'jassSeating-schieber'],
+    onRemote: () => {
+        seating.reload();
+        loadGame();
+    }
+});

@@ -517,3 +517,14 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.key === 'Enter') addPlayer();
     });
 });
+
+// ---------- Live-Spiel (shared across phones) ----------
+Live.init({
+    game: 'figg',
+    keys: ['figgGame', 'jassSeating-figg'],
+    onRemote: () => {
+        seating.reload();
+        loadGame();
+        updateUI();
+    }
+});
