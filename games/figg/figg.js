@@ -5,7 +5,6 @@
 // wins the grossi Rundi (ties: all tied players get the win).
 
 const ROUND_CARDS = [6, 5, 4, 3, 2, 1, 2, 3, 4, 5, 6];
-const MAX_PLAYERS = 4;
 const STORAGE_KEY = 'figgGame';
 
 function newGame(players = []) {
@@ -80,10 +79,6 @@ function addPlayer() {
 
     if (!name) {
         alert('Bitte gib en Spielername i.');
-        return;
-    }
-    if (game.players.length >= MAX_PLAYERS) {
-        alert(`Maximal ${MAX_PLAYERS} Spieler!`);
         return;
     }
     if (game.players.some(p => p.name === name)) {
